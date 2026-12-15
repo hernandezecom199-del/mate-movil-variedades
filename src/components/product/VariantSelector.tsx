@@ -19,7 +19,7 @@ export function VariantSelector({ groups, selection, onSelect }: VariantSelector
           <div key={group.id} role="radiogroup" aria-label={group.name}>
             <p className="mb-2 text-sm">
               <span className="text-muted-foreground">{group.name}:</span>{" "}
-              <strong className="font-semibold">{selected?.label ?? "selecione"}</strong>
+              <strong className="font-semibold">{selected?.label ?? "elegí"}</strong>
             </p>
             <div className="flex flex-wrap gap-2">
               {group.options.map((option) => {
@@ -32,7 +32,7 @@ export function VariantSelector({ groups, selection, onSelect }: VariantSelector
                     aria-checked={active}
                     disabled={!option.available}
                     onClick={() => onSelect(group.id, option.id)}
-                    title={option.available ? option.label : `${option.label} — indisponível`}
+                    title={option.available ? option.label : `${option.label} — no disponible`}
                     className={cn(
                       "min-h-11 rounded-lg border px-4 text-sm font-medium transition-colors",
                       active

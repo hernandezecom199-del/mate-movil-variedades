@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { z } from "zod";
 
 import { getProductById } from "@/services/catalog";
@@ -92,9 +100,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (!check.ok) return check;
       setItems((current) => {
         const found = current.some((item) => cartItemKey(item.productId, item.selection) === key);
-        if (!found) return [...current, { productId: product.id, selection, quantity: nextQuantity }];
+        if (!found)
+          return [...current, { productId: product.id, selection, quantity: nextQuantity }];
         return current.map((item) =>
-          cartItemKey(item.productId, item.selection) === key ? { ...item, quantity: nextQuantity } : item,
+          cartItemKey(item.productId, item.selection) === key
+            ? { ...item, quantity: nextQuantity }
+            : item,
         );
       });
       return { ok: true };
@@ -115,7 +126,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const removeItem = useCallback((key: string) => {
-    setItems((current) => current.filter((item) => cartItemKey(item.productId, item.selection) !== key));
+    setItems((current) =>
+      current.filter((item) => cartItemKey(item.productId, item.selection) !== key),
+    );
   }, []);
 
   const lines = useMemo<CartLine[]>(() => {
@@ -142,7 +155,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const closeCart = useCallback(() => setIsOpen(false), []);
 
   const value = useMemo<CartContextValue>(
-    () => ({ lines, totals, ready, isOpen, openCart, closeCart, addItem, updateQuantity, removeItem }),
+    () => ({
+      lines,
+      totals,
+      ready,
+      isOpen,
+      openCart,
+      closeCart,
+      addItem,
+      updateQuantity,
+      removeItem,
+    }),
     [lines, totals, ready, isOpen, openCart, closeCart, addItem, updateQuantity, removeItem],
   );
 

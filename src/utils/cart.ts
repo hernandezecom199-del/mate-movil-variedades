@@ -28,29 +28,29 @@ export function validateSelection(
   quantity: number,
 ): SelectionCheck {
   if (!Number.isInteger(quantity) || quantity < 1) {
-    return { ok: false, reason: "Informe uma quantidade válida." };
+    return { ok: false, reason: "Ingresá una cantidad válida." };
   }
   const groupIds = new Set(product.variantGroups.map((group) => group.id));
   for (const key of Object.keys(selection)) {
-    if (!groupIds.has(key)) return { ok: false, reason: "Opção inválida para este produto." };
+    if (!groupIds.has(key)) return { ok: false, reason: "Opción inválida para este producto." };
   }
   for (const group of product.variantGroups) {
     const optionId = selection[group.id];
-    if (!optionId) return { ok: false, reason: `Selecione uma opção de ${group.name.toLowerCase()}.` };
+    if (!optionId) return { ok: false, reason: `Elegí una opción de ${group.name.toLowerCase()}.` };
     const option = group.options.find((item) => item.id === optionId);
-    if (!option) return { ok: false, reason: "Opção inválida para este produto." };
-    if (!option.available) return { ok: false, reason: `${option.label} está indisponível.` };
+    if (!option) return { ok: false, reason: "Opción inválida para este producto." };
+    if (!option.available) return { ok: false, reason: `${option.label} no está disponible.` };
   }
   if (product.stock !== null && product.stock <= 0) {
-    return { ok: false, reason: "Produto indisponível no momento." };
+    return { ok: false, reason: "Producto no disponible por el momento." };
   }
   if (quantity > maxQuantity(product)) {
-    return { ok: false, reason: `Quantidade máxima disponível: ${maxQuantity(product)}.` };
+    return { ok: false, reason: `Cantidad máxima disponible: ${maxQuantity(product)}.` };
   }
   return { ok: true };
 }
 
-/** Texto das opções escolhidas, como "Cor: Branca". */
+/** Texto das opções escolhidas, como "Color: Blanca". */
 export function describeSelection(
   product: Pick<Product, "variantGroups">,
   selection: VariantSelection,

@@ -10,7 +10,7 @@ Tudo o que a loja mostra vem destes três arquivos:
 
 Copie um item de `products.ts` e ajuste os campos (descritos em `src/types/product.ts`).
 
-- **Preços** são inteiros em centavos: R$ 249,90 = `24990`.
+- **Preços** são inteiros em centavos: ARS 249,90 = `24990`.
 - **Desconto** nunca é digitado: a loja calcula a partir de `originalPriceCents` e `promoPriceCents`.
   Sem `promoPriceCents`, o produto aparece sem promoção.
 - **Parcelamento** só aparece quando `installments` está preenchido.

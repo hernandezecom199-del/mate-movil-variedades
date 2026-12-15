@@ -48,13 +48,15 @@ export function ProductGallery({ images, productName, index, onIndexChange }: Pr
           onClick={() => setModalOpen(true)}
           onPointerMove={handlePointerMove}
           onPointerLeave={() => setZoomOrigin(null)}
-          aria-label="Ampliar imagem"
+          aria-label="Ampliar imagen"
           className="block h-full w-full cursor-zoom-in"
         >
           <div
             key={safeIndex}
             className="h-full w-full animate-in fade-in duration-300 transition-transform ease-out"
-            style={zoomOrigin ? { transform: "scale(1.8)", transformOrigin: zoomOrigin } : undefined}
+            style={
+              zoomOrigin ? { transform: "scale(1.8)", transformOrigin: zoomOrigin } : undefined
+            }
           >
             <ProductImageView image={current} priority={safeIndex === 0} />
           </div>
@@ -66,10 +68,20 @@ export function ProductGallery({ images, productName, index, onIndexChange }: Pr
 
         {total > 1 && (
           <>
-            <button type="button" onClick={() => go(-1)} aria-label="Imagem anterior" className={cn(arrowClass, "left-3")}>
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Imagen anterior"
+              className={cn(arrowClass, "left-3")}
+            >
               <ChevronLeft className="size-5" aria-hidden />
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Próxima imagem" className={cn(arrowClass, "right-3")}>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Siguiente imagen"
+              className={cn(arrowClass, "right-3")}
+            >
               <ChevronRight className="size-5" aria-hidden />
             </button>
             <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-foreground/80 px-2.5 py-1 text-xs font-medium text-background">
@@ -86,7 +98,7 @@ export function ProductGallery({ images, productName, index, onIndexChange }: Pr
               <button
                 type="button"
                 onClick={() => onIndexChange(i)}
-                aria-label={`Ver imagem ${i + 1}`}
+                aria-label={`Ver imagen ${i + 1}`}
                 aria-current={i === safeIndex}
                 className={cn(
                   "block size-16 overflow-hidden rounded-lg border-2 transition-colors sm:size-20",
@@ -104,7 +116,7 @@ export function ProductGallery({ images, productName, index, onIndexChange }: Pr
         <DialogContent className="w-[calc(100vw-1.5rem)] max-w-3xl gap-3 p-3 sm:p-5">
           <DialogTitle className="pr-8 text-base">{productName}</DialogTitle>
           <DialogDescription className="sr-only">
-            Imagem {safeIndex + 1} de {total} em tamanho ampliado
+            Imagen {safeIndex + 1} de {total} en tamaño ampliado
           </DialogDescription>
           <div className="relative aspect-square overflow-hidden rounded-xl bg-surface">
             <div key={safeIndex} className="h-full w-full animate-in fade-in duration-300">
@@ -112,17 +124,27 @@ export function ProductGallery({ images, productName, index, onIndexChange }: Pr
             </div>
             {total > 1 && (
               <>
-                <button type="button" onClick={() => go(-1)} aria-label="Imagem anterior ampliada" className={cn(arrowClass, "left-3")}>
+                <button
+                  type="button"
+                  onClick={() => go(-1)}
+                  aria-label="Imagen anterior ampliada"
+                  className={cn(arrowClass, "left-3")}
+                >
                   <ChevronLeft className="size-5" aria-hidden />
                 </button>
-                <button type="button" onClick={() => go(1)} aria-label="Próxima imagem ampliada" className={cn(arrowClass, "right-3")}>
+                <button
+                  type="button"
+                  onClick={() => go(1)}
+                  aria-label="Siguiente imagen ampliada"
+                  className={cn(arrowClass, "right-3")}
+                >
                   <ChevronRight className="size-5" aria-hidden />
                 </button>
               </>
             )}
           </div>
           <p className="text-center text-sm text-muted-foreground">
-            Imagem {safeIndex + 1} de {total}
+            Imagen {safeIndex + 1} de {total}
           </p>
         </DialogContent>
       </Dialog>

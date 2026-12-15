@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { z } from "zod";
 
 const STORAGE_KEY = "loja:favoritos:v1";
@@ -38,7 +46,9 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
 
   const toggle = useCallback((productId: string) => {
     setIds((current) =>
-      current.includes(productId) ? current.filter((id) => id !== productId) : [...current, productId],
+      current.includes(productId)
+        ? current.filter((id) => id !== productId)
+        : [...current, productId],
     );
   }, []);
 

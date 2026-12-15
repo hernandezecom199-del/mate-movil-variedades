@@ -5,18 +5,18 @@ import { averageRating, formatReviewDate } from "@/utils/reviews";
 
 import { Rating } from "./Rating";
 
-/** Avaliações de clientes. Mostra apenas o que está cadastrado no produto. */
+/** Opiniones de clientes. Mostra apenas o que está cadastrado no produto. */
 export function ProductReviews({ reviews }: { reviews: Review[] }) {
   const average = averageRating(reviews);
 
   return (
     <section id="avaliacoes" aria-labelledby="avaliacoes-titulo" className="scroll-mt-40">
       <h2 id="avaliacoes-titulo" className="text-2xl font-bold">
-        Avaliações de clientes
+        Opiniones de clientes
       </h2>
       {average === null ? (
         <p className="mt-4 rounded-xl border border-dashed p-6 text-sm text-muted-foreground">
-          Este produto ainda não recebeu avaliações.
+          Este producto todavía no recibió opiniones.
         </p>
       ) : (
         <>

@@ -4,25 +4,48 @@
  */
 export const store = {
   name: "Tienda online",
-  tagline: "Variedades para o dia a dia",
+  tagline: "Variedades para el día a día",
   description:
-    "Loja online de variedades: casa, eletrônicos, moda e lazer, com compra simples do início ao fim.",
+    "Tienda de variedades: hogar, electrónica, moda y tiempo libre, con una compra simple de principio a fin.",
   hero: {
-    eyebrow: "Variedades em um só lugar",
-    title: "Tudo o que você procura, com uma compra simples",
-    text: "Escolha com calma, compare opções e finalize a compra em poucos passos.",
+    eyebrow: "Variedades en un solo lugar",
+    title: "Todo lo que buscás, con una compra simple",
+    text: "Elegí con tranquilidad, compará opciones y comprá en pocos pasos.",
   },
   benefits: [
-    { icon: "truck", title: "Entrega acompanhada", text: "Acompanhe o pedido do envio até a chegada." },
-    { icon: "shield", title: "Garantia nos produtos", text: "Cada produto informa a sua garantia na página." },
-    { icon: "refresh", title: "Troca sem complicação", text: "Orientação clara caso algo não saia como esperado." },
-    { icon: "headset", title: "Atendimento próximo", text: "Tire dúvidas antes e depois da compra." },
+    {
+      icon: "truck",
+      title: "Entrega con seguimiento",
+      text: "Seguí tu pedido desde el envío hasta la entrega.",
+    },
+    {
+      icon: "shield",
+      title: "Garantía de productos",
+      text: "Consultá la garantía en la página de cada producto.",
+    },
+    {
+      icon: "refresh",
+      title: "30 días para devolver",
+      text: "Solicitá un cambio o devolución dentro de los 30 días de la compra.",
+    },
+    {
+      icon: "headset",
+      title: "Atención cercana",
+      text: "Consultanos antes y después de comprar.",
+    },
   ],
+  leadership: [
+    { initials: "MR", name: "Martín Rodríguez", role: "CEO Argentina" },
+    { initials: "LV", name: "Laura Vega", role: "Directora Comercial" },
+    { initials: "PP", name: "Pablo Peralta", role: "Director de Operaciones" },
+    { initials: "CA", name: "Carla Aguirre", role: "Directora de RR.HH." },
+  ],
+  returnWindowDays: 30,
   about: {
-    title: "Uma loja pensada para comprar bem",
+    title: "Una tienda pensada para comprar mejor",
     paragraphs: [
-      "Texto institucional de exemplo. Conte aqui a história da loja, o que ela vende e por que os clientes podem confiar nela.",
-      "Reunimos produtos de várias categorias e apresentamos cada um com fotos, medidas e informações completas, para que a escolha seja segura.",
+      "En Tienda online reunimos opciones de hogar, tecnología, moda y tiempo libre para que encuentres lo que necesitás en un solo lugar.",
+      "Reunimos productos de distintas categorías con fotos, medidas e información completa para elegir con confianza.",
     ],
   },
 } as const;

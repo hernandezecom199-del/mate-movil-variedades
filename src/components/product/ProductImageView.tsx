@@ -13,7 +13,12 @@ interface ProductImageViewProps {
 }
 
 /** Mostra a foto do produto ou, sem foto cadastrada, um espaço reservado discreto. */
-export function ProductImageView({ image, priority = false, compact = false, className }: ProductImageViewProps) {
+export function ProductImageView({
+  image,
+  priority = false,
+  compact = false,
+  className,
+}: ProductImageViewProps) {
   if (image?.src) {
     return (
       <img
@@ -29,14 +34,16 @@ export function ProductImageView({ image, priority = false, compact = false, cla
   return (
     <div
       role="img"
-      aria-label={image?.alt ?? "Imagem do produto"}
+      aria-label={image?.alt ?? "Imagen del producto"}
       className={cn(
         "flex h-full w-full flex-col items-center justify-center gap-2 bg-surface text-muted-foreground/70",
         className,
       )}
     >
       <ImageIcon className={compact ? "size-5" : "size-9"} strokeWidth={1.25} aria-hidden />
-      {!compact && <span className="px-3 text-center text-xs">Espaço para a foto do produto</span>}
+      {!compact && (
+        <span className="px-3 text-center text-xs">Espacio para la foto del producto</span>
+      )}
     </div>
   );
 }

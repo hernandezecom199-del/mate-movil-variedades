@@ -1,7 +1,11 @@
 import { store } from "@/data/store";
 
 /** Monta as meta tags de uma página (título, descrição, Open Graph e Twitter). */
-export function pageMeta(input: { title: string; description: string; type?: "website" | "product" }) {
+export function pageMeta(input: {
+  title: string;
+  description: string;
+  type?: "website" | "product";
+}) {
   const title = `${input.title} | ${store.name}`;
   return [
     { title },

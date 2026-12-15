@@ -20,11 +20,21 @@ export function ProductInfoTabs({ product }: { product: Product }) {
   return (
     <Tabs defaultValue="descricao" className="w-full">
       <TabsList className="h-auto w-full justify-start overflow-x-auto rounded-none border-b bg-transparent p-0">
-        <TabsTrigger value="descricao" className={triggerClass}>Descrição</TabsTrigger>
-        <TabsTrigger value="especificacoes" className={triggerClass}>Especificações técnicas</TabsTrigger>
-        <TabsTrigger value="embalagem" className={triggerClass}>Conteúdo da embalagem</TabsTrigger>
-        <TabsTrigger value="entrega" className={triggerClass}>Entrega</TabsTrigger>
-        <TabsTrigger value="garantia" className={triggerClass}>Garantia</TabsTrigger>
+        <TabsTrigger value="descricao" className={triggerClass}>
+          Descripción
+        </TabsTrigger>
+        <TabsTrigger value="especificacoes" className={triggerClass}>
+          Especificaciones técnicas
+        </TabsTrigger>
+        <TabsTrigger value="embalagem" className={triggerClass}>
+          Contenido del paquete
+        </TabsTrigger>
+        <TabsTrigger value="entrega" className={triggerClass}>
+          Entrega
+        </TabsTrigger>
+        <TabsTrigger value="garantia" className={triggerClass}>
+          Garantía
+        </TabsTrigger>
       </TabsList>
 
       <div className="max-w-3xl pt-6 text-[15px] leading-relaxed">
@@ -35,11 +45,14 @@ export function ProductInfoTabs({ product }: { product: Product }) {
         </TabsContent>
         <TabsContent value="especificacoes" className="mt-0">
           {product.specifications.length === 0 ? (
-            <p className="text-muted-foreground">Especificações ainda não informadas.</p>
+            <p className="text-muted-foreground">Especificaciones pendientes.</p>
           ) : (
             <dl className="overflow-hidden rounded-xl border">
               {product.specifications.map((spec) => (
-                <div key={spec.label} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-4 py-3 odd:bg-surface">
+                <div
+                  key={spec.label}
+                  className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-4 py-3 odd:bg-surface"
+                >
                   <dt className="text-muted-foreground">{spec.label}</dt>
                   <dd className="font-medium">{spec.value}</dd>
                 </div>
@@ -48,13 +61,13 @@ export function ProductInfoTabs({ product }: { product: Product }) {
           )}
         </TabsContent>
         <TabsContent value="embalagem" className="mt-0">
-          <TextList items={product.boxContents} empty="Conteúdo da embalagem ainda não informado." />
+          <TextList items={product.boxContents} empty="Contenido del paquete pendiente." />
         </TabsContent>
         <TabsContent value="entrega" className="mt-0">
-          <TextList items={product.shipping} empty="Informações de entrega ainda não informadas." />
+          <TextList items={product.shipping} empty="Información de envío pendiente." />
         </TabsContent>
         <TabsContent value="garantia" className="mt-0">
-          <TextList items={product.warranty} empty="Informações de garantia ainda não informadas." />
+          <TextList items={product.warranty} empty="Información de garantía pendiente." />
         </TabsContent>
       </div>
     </Tabs>

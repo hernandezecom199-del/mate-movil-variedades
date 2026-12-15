@@ -4,7 +4,13 @@ import { Heart } from "lucide-react";
 import { useFavorites } from "@/hooks/use-favorites";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types/product";
-import { currentPriceCents, discountPercent, formatPrice, hasPromotion, installmentValueCents } from "@/utils/price";
+import {
+  currentPriceCents,
+  discountPercent,
+  formatPrice,
+  hasPromotion,
+  installmentValueCents,
+} from "@/utils/price";
 import { averageRating } from "@/utils/reviews";
 
 import { ProductImageView } from "./ProductImageView";
@@ -22,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="group flex h-full min-w-0 flex-col">
       <div className="relative">
         <Link
-          to="/produto/$slug"
+          to="/producto/$slug"
           params={{ slug: product.slug }}
           aria-label={product.name}
           className="block aspect-square overflow-hidden rounded-xl border bg-surface"
@@ -33,11 +39,13 @@ export function ProductCard({ product }: { product: Product }) {
         </Link>
         <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-col items-start gap-1.5">
           {percent > 0 && (
-            <span className="rounded-md bg-sale px-2 py-0.5 text-xs font-bold text-sale-foreground">-{percent}%</span>
+            <span className="rounded-md bg-sale px-2 py-0.5 text-xs font-bold text-sale-foreground">
+              -{percent}%
+            </span>
           )}
           {product.isExample && (
             <span className="rounded-md border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground">
-              Exemplo
+              Ejemplo
             </span>
           )}
         </div>
@@ -45,7 +53,7 @@ export function ProductCard({ product }: { product: Product }) {
           type="button"
           onClick={() => toggle(product.id)}
           aria-pressed={favorite}
-          aria-label={favorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}
+          aria-label={favorite ? "Quitar de favoritos" : "Agregar a favoritos"}
           className="absolute right-2.5 top-2.5 flex size-9 items-center justify-center rounded-full border bg-background/95 text-foreground transition-colors hover:bg-accent"
         >
           <Heart className={cn("size-4", favorite && "fill-sale text-sale")} aria-hidden />
@@ -54,13 +62,15 @@ export function ProductCard({ product }: { product: Product }) {
 
       <div className="flex flex-1 flex-col pt-3">
         <Link
-          to="/produto/$slug"
+          to="/producto/$slug"
           params={{ slug: product.slug }}
           className="line-clamp-2 text-sm font-medium leading-snug hover:underline"
         >
           {product.name}
         </Link>
-        {rating !== null && <Rating value={rating} count={product.reviews.length} className="mt-1.5" />}
+        {rating !== null && (
+          <Rating value={rating} count={product.reviews.length} className="mt-1.5" />
+        )}
         <div className="mt-2">
           {hasPromotion(product) && (
             <p className="text-xs text-muted-foreground">
@@ -70,19 +80,20 @@ export function ProductCard({ product }: { product: Product }) {
           <p className="font-display text-lg font-bold">{formatPrice(current)}</p>
           {product.installments && product.installments.count > 1 && (
             <p className="text-xs text-muted-foreground">
-              {product.installments.count}x de {formatPrice(installmentValueCents(current, product.installments.count))}
-              {product.installments.interestFree ? " sem juros" : ""}
+              {product.installments.count}x de{" "}
+              {formatPrice(installmentValueCents(current, product.installments.count))}
+              {product.installments.interestFree ? " sin interés" : ""}
             </p>
           )}
-          {soldOut && <p className="mt-1 text-xs font-medium text-muted-foreground">Indisponível</p>}
+          {soldOut && <p className="mt-1 text-xs font-medium text-muted-foreground">Agotado</p>}
         </div>
         <div className="flex-1" />
         <Link
-          to="/produto/$slug"
+          to="/producto/$slug"
           params={{ slug: product.slug }}
           className="mt-3 inline-flex h-10 items-center justify-center rounded-lg border border-foreground/15 text-sm font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
         >
-          Ver produto
+          Ver producto
         </Link>
       </div>
     </article>

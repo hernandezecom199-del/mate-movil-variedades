@@ -1,45 +1,60 @@
 import { z } from "zod";
-
 const onlyDigits = (value: string) => value.replace(/\D/g, "");
-
-/** Valida os dígitos verificadores de um CPF. */
-export function isValidCpf(value: string): boolean {
-  const cpf = onlyDigits(value);
-  if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
-  const digit = (length: number) => {
-    let sum = 0;
-    for (let i = 0; i < length; i += 1) sum += Number(cpf[i]) * (length + 1 - i);
-    const rest = (sum * 10) % 11;
-    return rest === 10 ? 0 : rest;
-  };
-  return digit(9) === Number(cpf[9]) && digit(10) === Number(cpf[10]);
+/** Argentina accepts the four-digit postal code and the eight-character CPA. */
+export function isValidArgentinePostalCode(value: string): boolean {
+  return /^(\d{4}|[A-Z]\d{4}[A-Z]{3})$/.test(value.trim().toUpperCase());
 }
-
-export const brazilianStates = [
-  "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA",
-  "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
+export function isValidDni(value: string): boolean {
+  return /^\d{7,8}$/.test(onlyDigits(value)) && !/^(\d)\1+$/.test(onlyDigits(value));
+}
+export const argentineProvinces = [
+  "Ciudad Autónoma de Buenos Aires",
+  "Buenos Aires",
+  "Catamarca",
+  "Chaco",
+  "Chubut",
+  "Córdoba",
+  "Corrientes",
+  "Entre Ríos",
+  "Formosa",
+  "Jujuy",
+  "La Pampa",
+  "La Rioja",
+  "Mendoza",
+  "Misiones",
+  "Neuquén",
+  "Río Negro",
+  "Salta",
+  "San Juan",
+  "San Luis",
+  "Santa Cruz",
+  "Santa Fe",
+  "Santiago del Estero",
+  "Tierra del Fuego",
+  "Tucumán",
 ] as const;
-
 export const checkoutSchema = z.object({
-  fullName: z.string().trim().min(5, "Informe nome e sobrenome.").max(120),
-  email: z.string().trim().email("Informe um e-mail válido.").max(254),
+  fullName: z.string().trim().min(5, "Ingresá nombre y apellido.").max(120),
+  email: z.string().trim().email("Ingresá un email válido.").max(254),
   phone: z
     .string()
     .trim()
-    .refine((v) => [10, 11].includes(onlyDigits(v).length), "Informe um telefone com DDD."),
-  cpf: z.string().trim().refine(isValidCpf, "Informe um CPF válido."),
+    .refine(
+      (v) => onlyDigits(v).length >= 10 && onlyDigits(v).length <= 13,
+      "Ingresá un teléfono con código de área.",
+    ),
+  dni: z.string().trim().refine(isValidDni, "Ingresá un DNI válido de 7 u 8 dígitos."),
   postalCode: z
     .string()
     .trim()
-    .refine((v) => onlyDigits(v).length === 8, "Informe um CEP com 8 dígitos."),
-  street: z.string().trim().min(2, "Informe a rua.").max(160),
-  number: z.string().trim().min(1, "Informe o número.").max(12),
+    .refine(isValidArgentinePostalCode, "Ingresá un código postal de 4 dígitos o un CPA válido."),
+  street: z.string().trim().min(2, "Ingresá la calle.").max(160),
+  number: z.string().trim().min(1, "Ingresá el número.").max(12),
   complement: z.string().trim().max(80),
-  district: z.string().trim().min(2, "Informe o bairro.").max(80),
-  city: z.string().trim().min(2, "Informe a cidade.").max(80),
-  state: z.enum(brazilianStates, { message: "Selecione o estado." }),
-  method: z.enum(["pix", "card"], { message: "Escolha a forma de pagamento." }),
+  district: z.string().trim().min(2, "Ingresá el barrio.").max(80),
+  city: z.string().trim().min(2, "Ingresá la localidad.").max(80),
+  state: z.enum(argentineProvinces, { message: "Elegí la provincia." }),
+  method: z.enum(["transfer", "card"], { message: "Elegí el medio de pago." }),
 });
-
 export type CheckoutForm = z.infer<typeof checkoutSchema>;
 export type CheckoutField = keyof CheckoutForm;

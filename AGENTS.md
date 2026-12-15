@@ -28,3 +28,17 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Store architecture
+- Keep the TanStack file router and shared Header/Footer/providers in __root; this preserves SSR and real page navigation.
+- Read the editable example catalog through src/services/catalog.ts; domain types live in src/types and price/variant rules in src/utils so a real provider can replace sample data without rewriting screens.
+- Store prices as integer minor units and format through src/utils/price.ts; never trust prices saved in the browser.
+- Cart storage contains only product IDs, selected option IDs and quantities; revalidate against the current catalog to reject stale variants and stock.
+- Keep the cart and favorites providers shared across routes and hydrate storage only in effects to prevent SSR mismatches.
+- Payment initiation is isolated in src/services/payment.ts; disabled providers must return unavailable and never create a paid order.
+- Keep customer/DNI/address data in checkout component memory until a real provider is connected; never persist sensitive checkout data locally.
+- Newsletter subscriptions use the generated Cloud client with insert-only visitor access; visitors must never read the subscriber list.
+- Use a single root auth subscription and the generated social-auth helper; providers are configured in Lovable Cloud, not manually mocked.
+- Semantic color tokens live in src/styles.css; uploaded media uses CDN pointers, except the real favicon in public.
+- Mobile product pages have a fixed purchase control and footer clearance; dialogs must fit the viewport and preserve keyboard focus.
+- Policy pages describe actual app behavior and leave unconfirmed commercial promises pending; do not inherit another merchant's identity, contacts or logistics.

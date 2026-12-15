@@ -1,13 +1,15 @@
 import type { Product } from "@/types/product";
 
-const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const brl = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS" });
 
 export function formatPrice(cents: number): string {
   return brl.format(cents / 100);
 }
 
 /** Uma promoção só vale quando o preço promocional é menor que o original. */
-export function hasPromotion(product: Pick<Product, "originalPriceCents" | "promoPriceCents">): boolean {
+export function hasPromotion(
+  product: Pick<Product, "originalPriceCents" | "promoPriceCents">,
+): boolean {
   return (
     product.promoPriceCents !== undefined &&
     product.promoPriceCents > 0 &&
