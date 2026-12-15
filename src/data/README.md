@@ -1,0 +1,30 @@
+# Dados da loja
+
+Tudo o que a loja mostra vem destes três arquivos:
+
+- `store.ts`: nome da loja, textos do banner, benefícios e texto institucional.
+- `categories.ts`: categorias do menu.
+- `products.ts`: catálogo de produtos.
+
+## Cadastrar ou editar um produto
+
+Copie um item de `products.ts` e ajuste os campos (descritos em `src/types/product.ts`).
+
+- **Preços** são inteiros em centavos: R$ 249,90 = `24990`.
+- **Desconto** nunca é digitado: a loja calcula a partir de `originalPriceCents` e `promoPriceCents`.
+  Sem `promoPriceCents`, o produto aparece sem promoção.
+- **Parcelamento** só aparece quando `installments` está preenchido.
+- **Estoque**: `stock: 0` deixa o produto indisponível; `stock: null` não limita a quantidade.
+- **Variantes**: cada opção com `available: false` não pode ser escolhida nem comprada.
+- **Avaliações**: cadastre só avaliações reais em `reviews`. Com a lista vazia, a loja não mostra estrelas.
+- **Relacionados**: liste os `id` de outros produtos em `relatedIds`.
+- **Exemplo**: `isExample: true` mostra o selo "Exemplo". Use `false` nos produtos reais.
+
+## Trocar as fotos
+
+Cada foto é `{ src, alt }`. Sem `src`, a loja mostra um espaço reservado.
+
+1. Coloque o arquivo em `public/produtos/`, por exemplo `public/produtos/mesa-1.webp`.
+2. Aponte para ele: `{ src: "/produtos/mesa-1.webp", alt: "Mesa aberta no jardim" }`.
+
+Prefira fotos quadradas (1200 × 1200 px) em WebP.
