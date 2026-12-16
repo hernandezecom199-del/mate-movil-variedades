@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Armchair, ArrowRight, Boxes, Dumbbell, ImageIcon, Shirt, Smartphone } from "lucide-react";
+import { Armchair, ArrowRight, Boxes, Lightbulb, ImageIcon, Wrench, Smartphone } from "lucide-react";
 import { Benefits } from "@/components/home/Benefits";
 import { Newsletter } from "@/components/home/Newsletter";
 import { ProductSection } from "@/components/product/ProductSection";
@@ -22,8 +22,8 @@ export const Route = createFileRoute("/")({
 const categoryIcons = {
   armchair: Armchair,
   smartphone: Smartphone,
-  shirt: Shirt,
-  dumbbell: Dumbbell,
+  wrench: Wrench,
+  lightbulb: Lightbulb,
 };
 function Index() {
   return (
@@ -57,7 +57,7 @@ function Index() {
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
                 Opciones para todos los días
               </p>
-              <p className="mt-0.5 text-sm font-semibold">Hogar, tecnología, moda y tiempo libre</p>
+              <p className="mt-0.5 text-sm font-semibold">Hogar, herramientas, electrónica e iluminación</p>
             </div>
           </div>
         </div>
@@ -142,7 +142,7 @@ function Index() {
               complicaciones. Tienda online reúne opciones para hacer tu día a día más práctico.
             </p>
             <p className="mt-3 text-xs text-muted-foreground">
-              Hogar, tecnología, moda y tiempo libre en un solo lugar.
+              Hogar, herramientas, electrónica e iluminación en un solo lugar.
             </p>
             <Link
               to="/nosotros"

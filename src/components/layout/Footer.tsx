@@ -1,4 +1,4 @@
-import logo from "@/assets/tienda-logo.png.asset.json";
+import logo from "@/assets/store-logo-hq.png.asset.json";
 import { Link } from "@tanstack/react-router";
 import { LockKeyhole, CreditCard } from "lucide-react";
 import { store } from "@/data/store";
@@ -9,16 +9,15 @@ export function Footer() {
     <footer className="border-t bg-surface pb-24 lg:pb-0">
       <div className="mx-auto grid max-w-7xl gap-9 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Link to="/" className="font-display text-2xl font-extrabold tracking-tight">
+          <Link to="/" aria-label="Tienda online — inicio" className="inline-flex items-center font-display text-2xl font-extrabold tracking-tight">
             <img
               src={logo.url}
               alt=""
-              width={40}
-              height={40}
-              className="mr-2 inline-block size-10 object-contain"
+              width={72}
+              height={54}
+              className="h-[54px] w-[72px] object-contain lg:mr-3"
             />
-            {store.name}
-            <span className="text-buy">.</span>
+            <span className="hidden lg:inline">{store.name}<span className="text-buy">.</span></span>
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
             Variedades para tu día a día.

@@ -1,4 +1,4 @@
-import logo from "@/assets/tienda-logo.png.asset.json";
+import logo from "@/assets/store-logo-hq.png.asset.json";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ChevronDown, Heart, Menu, Search, ShoppingCart, Truck, UserRound } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -41,30 +41,29 @@ export function Header() {
           </Link>
         </div>
       </div>
-      <header className="sticky top-0 z-30 border-b bg-background/95 backdrop-blur-md">
-        <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-4 py-2 sm:px-6 lg:flex lg:gap-10 lg:py-5">
+      <header className="sticky top-0 z-30 border-b border-t-[3px] border-t-brand-yellow bg-background/95 backdrop-blur-md">
+        <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-2 sm:px-6 lg:flex lg:gap-10 lg:py-5">
           <button
             type="button"
             aria-label="Abrir menú"
             onClick={() => setMenuOpen(true)}
-            className="flex size-9 items-center justify-center lg:hidden"
+            className="flex size-10 items-center justify-center justify-self-start lg:hidden"
           >
             <Menu className="size-6" />
           </button>
           <Link
             to="/"
             aria-label="Tienda online — inicio"
-            className="min-w-0 shrink-0 font-display text-base font-extrabold tracking-tight sm:text-2xl lg:text-[28px]"
+            className="flex min-w-0 shrink-0 items-center justify-self-center font-display text-base font-extrabold tracking-tight sm:text-2xl lg:text-[28px]"
           >
             <img
               src={logo.url}
               alt=""
-              width={44}
-              height={44}
-              className="mr-1 inline-block size-8 object-contain sm:mr-2 sm:size-11"
+              width={72}
+              height={54}
+              className="h-[54px] w-[72px] object-contain lg:mr-3 lg:h-12 lg:w-16"
             />
-            {store.name}
-            <span className="text-buy">.</span>
+            <span className="hidden lg:inline">{store.name}<span className="text-buy">.</span></span>
           </Link>
           <form
             onSubmit={submitSearch}
@@ -86,7 +85,7 @@ export function Header() {
               <Search className="size-5" />
             </button>
           </form>
-          <div className="flex shrink-0 items-center gap-1 sm:gap-4">
+          <div className="flex shrink-0 items-center justify-self-end gap-1 sm:gap-4">
             <Link to="/cuenta" className="hidden items-center gap-2 text-sm lg:flex">
               <UserRound className="size-5" strokeWidth={1.6} />
               <span>Mi cuenta</span>

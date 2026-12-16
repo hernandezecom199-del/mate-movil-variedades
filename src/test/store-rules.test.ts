@@ -13,7 +13,13 @@ import { checkoutSchema, isValidDni, isValidArgentinePostalCode } from "@/servic
 import { isPaymentConfigured, startPayment } from "@/services/payment";
 import { searchProducts } from "@/services/catalog";
 
-const table = products.find((product) => product.id === "mesa-dobravel-180")!;
+const table = {
+  id: "table-test", stock: 25, variantGroups: [{ id: "cor", name: "Color", options: [
+    { id: "branca", label: "Blanca", available: true },
+    { id: "preta", label: "Negra", available: true },
+    { id: "cinza", label: "Gris", available: false },
+  ] }],
+};
 describe("Regras de preços", () => {
   it("calcula o desconto pelos preços cadastrados", () => {
     expect(discountPercent(39990, 24990)).toBe(38);
@@ -87,7 +93,7 @@ describe("Conteúdo verdadeiro", () => {
     expect(products.every((p) => p.isExample && p.reviews.length === 0)).toBe(true);
   });
   it("busca desconsiderando acentos", () => {
-    expect(searchProducts("lampara").map((p) => p.id)).toContain("luminaria-mesa");
+    expect(searchProducts("lampara").map((p) => p.id)).toContain("2063727");
   });
 });
 describe("Checkout e pagamento", () => {

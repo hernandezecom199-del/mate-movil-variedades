@@ -27,7 +27,9 @@ export function ProductImageView({
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
-        className={cn("h-full w-full object-cover", className)}
+        width={1200}
+        height={1200}
+        className={cn("h-full w-full object-contain bg-background", className)}
       />
     );
   }

@@ -6,7 +6,7 @@ export const store = {
   name: "Tienda online",
   tagline: "Variedades para el día a día",
   description:
-    "Tienda de variedades: hogar, electrónica, moda y tiempo libre, con una compra simple de principio a fin.",
+    "Tienda de variedades: hogar, herramientas, electrónica e iluminación, con una compra simple de principio a fin.",
   hero: {
     eyebrow: "Variedades en un solo lugar",
     title: "Todo lo que buscás, con una compra simple",
@@ -44,7 +44,7 @@ export const store = {
   about: {
     title: "Una tienda pensada para comprar mejor",
     paragraphs: [
-      "En Tienda online reunimos opciones de hogar, tecnología, moda y tiempo libre para que encuentres lo que necesitás en un solo lugar.",
+      "En Tienda online reunimos opciones de hogar, herramientas, electrónica e iluminación para que encuentres lo que necesitás en un solo lugar.",
       "Reunimos productos de distintas categorías con fotos, medidas e información completa para elegir con confianza.",
     ],
   },

@@ -1,4 +1,4 @@
-/** Tipos centrais do catálogo. Todos os preços são inteiros em centavos (R$ 249,90 = 24990). */
+/** Tipos centrais do catálogo. Todos os preços são inteiros em centavos (ARS 249,90 = 24990). */
 
 export interface ProductImage {
   /** Caminho ou URL da foto. Sem `src`, a loja mostra um espaço reservado elegante. */
@@ -89,5 +89,5 @@ export interface Category {
   slug: string;
   name: string;
   description: string;
-  icon: "armchair" | "smartphone" | "shirt" | "dumbbell";
+  icon: "armchair" | "smartphone" | "wrench" | "lightbulb";
 }

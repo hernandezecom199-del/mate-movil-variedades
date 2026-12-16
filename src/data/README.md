@@ -24,7 +24,7 @@ Copie um item de `products.ts` e ajuste os campos (descritos em `src/types/produ
 
 Cada foto é `{ src, alt }`. Sem `src`, a loja mostra um espaço reservado.
 
-1. Coloque o arquivo em `public/produtos/`, por exemplo `public/produtos/mesa-1.webp`.
-2. Aponte para ele: `{ src: "/produtos/mesa-1.webp", alt: "Mesa aberta no jardim" }`.
+1. Envie a foto para Lovable Assets e salve o ponteiro `.asset.json` em `src/assets/`.
+2. Importe o ponteiro e use sua propriedade `.url` em `{ src, alt }`.
 
-Prefira fotos quadradas (1200 × 1200 px) em WebP.
+O catálogo atual contém 33 produtos encontrados na referência ar-blackfriday.shop. Os preços são os publicados lá, em ARS; continuam demonstrativos até confirmação do dono. Fotos indisponíveis na origem ficam como espaços reservados. Não foram copiadas avaliações nem quantidades de estoque.

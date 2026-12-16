@@ -42,3 +42,6 @@ use the editor.
 - Semantic color tokens live in src/styles.css; uploaded media uses CDN pointers, except the real favicon in public.
 - Mobile product pages have a fixed purchase control and footer clearance; dialogs must fit the viewport and preserve keyboard focus.
 - Policy pages describe actual app behavior and leave unconfirmed commercial promises pending; do not inherit another merchant's identity, contacts or logistics.
+
+- Keep reference catalog photos in CDN asset pointers and retain example labels until the owner confirms commercial data; never infer stock counts or import third-party reviews.
+- The mobile header centers the uploaded brand mark without a visible store name; keep brand color accents in semantic tokens so the neutral storefront stays consistent.

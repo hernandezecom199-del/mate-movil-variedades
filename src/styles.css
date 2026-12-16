@@ -76,6 +76,7 @@
   --color-sale-foreground: var(--sale-foreground);
   --color-surface: var(--surface);
   --color-star: var(--star);
+  --color-brand-yellow: var(--brand-yellow);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
@@ -88,7 +89,7 @@
   --card-foreground: oklch(0.21 0.015 260);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.015 260);
-  --primary: oklch(0.24 0.02 260);
+  --primary: oklch(0.46 0.17 252);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.965 0.004 260);
   --secondary-foreground: oklch(0.24 0.02 260);
@@ -100,11 +101,12 @@
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.915 0.005 260);
   --input: oklch(0.88 0.006 260);
-  --ring: oklch(0.24 0.02 260);
+  --ring: oklch(0.46 0.17 252);
   /* Loja: ação de compra, preço promocional, fundo de seções e estrelas */
-  --buy: oklch(0.5 0.13 155);
+  --buy: oklch(0.46 0.17 252);
+  --brand-yellow: oklch(0.9 0.18 96);
   --buy-foreground: oklch(0.99 0 0);
-  --sale: oklch(0.55 0.2 27);
+  --sale: oklch(0.53 0.22 22);
   --sale-foreground: oklch(0.99 0 0);
   --surface: oklch(0.975 0.003 80);
   --star: oklch(0.75 0.15 80);
@@ -157,8 +159,9 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
-  --buy: oklch(0.62 0.14 155);
-  --buy-foreground: oklch(0.15 0.02 155);
+  --buy: oklch(0.72 0.14 252);
+  --brand-yellow: oklch(0.9 0.18 96);
+  --buy-foreground: oklch(0.15 0.02 252);
   --sale: oklch(0.66 0.19 25);
   --sale-foreground: oklch(0.15 0.02 25);
   --surface: oklch(0.2 0.03 265);
