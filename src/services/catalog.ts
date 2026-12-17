@@ -3,6 +3,7 @@ import importedReviews from "@/data/imported-reviews.json";
 import { products } from "@/data/products";
 import type { Category, Product, Review } from "@/types/product";
 import type { ImportedReview } from "@/utils/review-import";
+import { enrichProductContent } from "@/utils/product-content";
 import { hasPromotion } from "@/utils/price";
 
 /**
@@ -11,15 +12,17 @@ import { hasPromotion } from "@/utils/price";
  */
 
 const reviewRecords = importedReviews as ImportedReview[];
-const catalogProducts: Product[] = products.map((product) => ({
-  ...product,
-  reviews: [
-    ...product.reviews,
-    ...reviewRecords
-      .filter((record) => record.productId === product.id)
-      .map(({ productId: _productId, ...review }) => review as Review),
-  ],
-}));
+const catalogProducts: Product[] = products.map((product) =>
+  enrichProductContent({
+    ...product,
+    reviews: [
+      ...product.reviews,
+      ...reviewRecords
+        .filter((record) => record.productId === product.id)
+        .map(({ productId: _productId, ...review }) => review as Review),
+    ],
+  }),
+);
 
 export function getAllProducts(): Product[] {
   return catalogProducts;

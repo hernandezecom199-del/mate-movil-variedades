@@ -1,18 +1,66 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ProductImageView } from "@/components/product/ProductImageView";
+import { Link } from "@tanstack/react-router";
+import { Box, CircleHelp, ShieldCheck, Truck } from "lucide-react";
 import type { Product } from "@/types/product";
 
 const triggerClass =
   "shrink-0 rounded-none border-b-2 border-transparent px-4 py-3 text-sm font-medium text-muted-foreground shadow-none data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none";
 
-function TextList({ items, empty }: { items: string[]; empty: string }) {
-  if (items.length === 0) return <p className="text-muted-foreground">{empty}</p>;
+function InfoPanel({
+  icon: Icon,
+  eyebrow,
+  title,
+  intro,
+  items,
+  link,
+}: {
+  icon: typeof Box;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  items: string[];
+  link?: { to: "/envios" | "/garantias"; label: string };
+}) {
   return (
-    <ul className="list-disc space-y-2 pl-5">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
+    <article className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+      <div className="flex items-start gap-4 border-b bg-surface/60 p-5 sm:p-6">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-background text-primary shadow-sm">
+          <Icon className="size-5" aria-hidden />
+        </span>
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            {eyebrow}
+          </p>
+          <h2 className="mt-1 text-lg font-bold sm:text-xl">{title}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{intro}</p>
+        </div>
+      </div>
+      <ul className="grid gap-3 p-5 sm:grid-cols-2 sm:p-6">
+        {items.map((item, index) => (
+          <li
+            key={item}
+            className="flex gap-3 rounded-xl border bg-background p-4 text-sm leading-relaxed"
+          >
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+              {index + 1}
+            </span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+      {link && (
+        <div className="border-t px-5 py-4 text-sm sm:px-6">
+          <Link
+            to={link.to}
+            className="inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            <CircleHelp className="size-4" aria-hidden />
+            {link.label}
+          </Link>
+        </div>
+      )}
+    </article>
   );
 }
 
@@ -46,8 +94,14 @@ export function ProductInfoTabs({ product }: { product: Product }) {
         </TabsTrigger>
       </TabsList>
 
-      <div className="max-w-3xl pt-6 text-[15px] leading-relaxed">
+      <div className="pt-6 text-[15px] leading-relaxed">
         <TabsContent value="descricao" className="mt-0 space-y-4">
+          <div className="mb-6 max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              Conocé los detalles
+            </p>
+            <h2 className="mt-2 text-2xl font-bold">Una ficha clara para elegir con confianza</h2>
+          </div>
           {product.description.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -65,9 +119,16 @@ export function ProductInfoTabs({ product }: { product: Product }) {
           )}
         </TabsContent>
         <TabsContent value="especificacoes" className="mt-0">
-          {product.specifications.length === 0 ? (
-            <p className="text-muted-foreground">Especificaciones pendientes.</p>
-          ) : (
+          <div className="mb-5 max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              Ficha técnica
+            </p>
+            <h2 className="mt-2 text-2xl font-bold">Datos del modelo</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Consultá las características publicadas y comparalas con el uso que necesitás.
+            </p>
+          </div>
+          {product.specifications.length > 0 ? (
             <>
               <dl className="overflow-hidden rounded-xl border">
                 {product.specifications.map((spec) => (
@@ -94,16 +155,40 @@ export function ProductInfoTabs({ product }: { product: Product }) {
                 </p>
               ))}
             </>
+          ) : (
+            <p className="rounded-xl border p-5 text-sm text-muted-foreground">
+              La tienda todavía debe confirmar la ficha técnica de esta variante.
+            </p>
           )}
         </TabsContent>
         <TabsContent value="embalagem" className="mt-0">
-          <TextList items={product.boxContents} empty="Contenido del paquete pendiente." />
+          <InfoPanel
+            icon={Box}
+            eyebrow="Lo que recibís"
+            title="Contenido del paquete"
+            intro="El listado distingue los elementos anunciados de los accesorios que todavía necesitan confirmación."
+            items={product.boxContents}
+          />
         </TabsContent>
         <TabsContent value="entrega" className="mt-0">
-          <TextList items={product.shipping} empty="Información de envío pendiente." />
+          <InfoPanel
+            icon={Truck}
+            eyebrow="Antes de confirmar"
+            title="Entrega y costos, con claridad"
+            intro="No publicamos una fecha estimada ni un costo de envío inventados. Esta es la información actual de la tienda."
+            items={product.shipping}
+            link={{ to: "/envios", label: "Ver política de envíos" }}
+          />
         </TabsContent>
         <TabsContent value="garantia" className="mt-0">
-          <TextList items={product.warranty} empty="Información de garantía pendiente." />
+          <InfoPanel
+            icon={ShieldCheck}
+            eyebrow="Cobertura del producto"
+            title="Garantía aplicable a esta variante"
+            intro="La ficha mostrará el plazo y el alcance cuando la tienda confirme las condiciones de este modelo."
+            items={product.warranty}
+            link={{ to: "/garantias", label: "Ver política de garantías" }}
+          />
         </TabsContent>
       </div>
     </Tabs>

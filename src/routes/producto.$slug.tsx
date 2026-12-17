@@ -177,6 +177,21 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
               {product.name}
             </h1>
             {product.brand && <p className="mt-2 text-xs text-muted-foreground">{product.brand}</p>}
+            <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-[15px]">
+              {product.shortDescription}
+            </p>
+            {product.specifications.length > 0 && (
+              <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {product.specifications.slice(0, 3).map(({ label, value }) => (
+                  <div key={label} className="min-w-0 rounded-xl border bg-surface/50 p-3">
+                    <dt className="truncate text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                      {label}
+                    </dt>
+                    <dd className="mt-1 line-clamp-2 text-sm font-semibold">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             {rating !== null && (
               <a href="#avaliacoes" className="mt-3 inline-flex">
                 <Rating value={rating} count={product.reviews.length} />
@@ -273,7 +288,7 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
             </div>
           </div>
         </div>
-        <div className="mt-12 border-t pt-8">
+        <div id="product-information" className="mt-12 scroll-mt-24 border-t pt-8">
           <ProductInfoTabs product={product} />
         </div>
         {product.benefits.length > 0 && (
