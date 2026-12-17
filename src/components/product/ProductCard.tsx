@@ -43,11 +43,6 @@ export function ProductCard({ product }: { product: Product }) {
               -{percent}%
             </span>
           )}
-          {product.isExample && (
-            <span className="rounded-md border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground">
-              Ejemplo
-            </span>
-          )}
         </div>
         <button
           type="button"
