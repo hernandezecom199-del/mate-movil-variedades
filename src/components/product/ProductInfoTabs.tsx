@@ -68,17 +68,32 @@ export function ProductInfoTabs({ product }: { product: Product }) {
           {product.specifications.length === 0 ? (
             <p className="text-muted-foreground">Especificaciones pendientes.</p>
           ) : (
-            <dl className="overflow-hidden rounded-xl border">
-              {product.specifications.map((spec) => (
-                <div
-                  key={spec.label}
-                  className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-4 py-3 odd:bg-surface"
-                >
-                  <dt className="text-muted-foreground">{spec.label}</dt>
-                  <dd className="font-medium">{spec.value}</dd>
-                </div>
+            <>
+              <dl className="overflow-hidden rounded-xl border">
+                {product.specifications.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-4 py-3 odd:bg-surface"
+                  >
+                    <dt className="text-muted-foreground">{spec.label}</dt>
+                    <dd className="font-medium">{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {product.informationSources?.map((source) => (
+                <p key={source.url} className="mt-3 text-xs text-muted-foreground">
+                  Datos técnicos consultados en{" "}
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline underline-offset-2"
+                  >
+                    {source.name}
+                  </a>
+                </p>
               ))}
-            </dl>
+            </>
           )}
         </TabsContent>
         <TabsContent value="embalagem" className="mt-0">

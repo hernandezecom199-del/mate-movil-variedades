@@ -31,9 +31,27 @@ export interface Review {
   date: string;
   title?: string;
   comment: string;
+  /** Sitio de origen del comentario importado o de la opinión de tienda. */
+  source?: ReviewSource;
   verifiedPurchase?: boolean;
   /** Fotos enviadas junto a esta avaliação, sempre vinculadas à própria avaliação. */
   photos?: ProductImage[];
+}
+
+export interface ReviewSource {
+  kind: "store" | "marketplace" | "brand" | "other";
+  name: string;
+  url?: string;
+}
+
+/** Nota publicada por una fuente externa, nunca mezclada con opiniones de la tienda. */
+export interface ExternalRating {
+  rating: number;
+  reviewCount: number;
+  source: string;
+  sourceUrl: string;
+  /** Conteos por nota (1 a 5), cuando publicados pela fonte. */
+  distribution?: Partial<Record<1 | 2 | 3 | 4 | 5, number>>;
 }
 
 export interface Installments {
@@ -44,6 +62,11 @@ export interface Installments {
 export interface Specification {
   label: string;
   value: string;
+}
+
+export interface ProductSource {
+  name: string;
+  url: string;
 }
 
 export interface FaqItem {
@@ -72,6 +95,8 @@ export interface Product {
   /** Unidades disponíveis. `null` = estoque não informado (sem limite na loja). */
   stock: number | null;
   specifications: Specification[];
+  /** Referencias públicas usadas para comprobar los datos técnicos del producto. */
+  informationSources?: ProductSource[];
   boxContents: string[];
   benefits: string[];
   usage: string[];
@@ -79,6 +104,7 @@ export interface Product {
   warranty: string[];
   /** Somente avaliações reais. Vazio = a loja não mostra estrelas. */
   reviews: Review[];
+  externalRating?: ExternalRating;
   faq: FaqItem[];
   relatedIds: string[];
   /** Curadoria manual das seções da página inicial. */
@@ -91,5 +117,5 @@ export interface Category {
   slug: string;
   name: string;
   description: string;
-  icon: "armchair" | "smartphone" | "wrench" | "lightbulb";
+  icon: "armchair" | "smartphone" | "wrench" | "lightbulb" | "tree" | "bath";
 }

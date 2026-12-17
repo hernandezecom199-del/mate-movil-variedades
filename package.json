@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
+    "reviews:import": "bun scripts/import-reviews.ts",
     "test:watch": "vitest"
   },
   "overrides": {

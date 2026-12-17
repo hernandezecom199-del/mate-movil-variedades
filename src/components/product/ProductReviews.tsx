@@ -1,15 +1,8 @@
-import {
-  BadgeCheck,
-  ChevronLeft,
-  ChevronRight,
-  Image as ImageIcon,
-  MessageSquareText,
-  Star,
-} from "lucide-react";
+import { BadgeCheck, ChevronLeft, ChevronRight, Image as ImageIcon, Star } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import type { ProductImage, Review } from "@/types/product";
+import type { ExternalRating, Product, ProductImage, Review } from "@/types/product";
 import { averageRating, formatReviewDate } from "@/utils/reviews";
 
 type ReviewPhoto = { reviewId: string; author: string; image: ProductImage };
@@ -57,17 +50,30 @@ function ReviewStars({ value, large = false }: { value: number; large?: boolean 
 }
 
 /** Exibe somente conteúdo cadastrado; as fotos permanecem ligadas à avaliação de origem. */
-export function ProductReviews({ reviews }: { reviews: Review[] }) {
+export function ProductReviews({
+  reviews,
+  externalRating,
+  product,
+}: {
+  reviews: Review[];
+  externalRating?: ExternalRating;
+  product: Pick<Product, "shortDescription" | "benefits" | "specifications" | "usage">;
+}) {
   const average = averageRating(reviews);
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
+  const [visibleReviewCount, setVisibleReviewCount] = useState(8);
+  const visibleReviews = useMemo(
+    () => reviews.slice(0, visibleReviewCount),
+    [reviews, visibleReviewCount],
+  );
   const photos = useMemo<ReviewPhoto[]>(
     () =>
-      reviews.flatMap((review) =>
+      visibleReviews.flatMap((review) =>
         (review.photos ?? [])
           .filter((photo) => photo.src)
           .map((image) => ({ reviewId: review.id, author: review.author, image })),
       ),
-    [reviews],
+    [visibleReviews],
   );
   const distribution = [5, 4, 3, 2, 1].map((rating) => ({
     rating,
@@ -82,7 +88,7 @@ export function ProductReviews({ reviews }: { reviews: Review[] }) {
             Experiências de compra
           </p>
           <h2 id="avaliacoes-titulo" className="mt-2 text-2xl font-bold sm:text-3xl">
-            Opiniones de clientes
+            Opiniones y análisis del producto
           </h2>
         </div>
         {reviews.length > 0 && (
@@ -92,19 +98,111 @@ export function ProductReviews({ reviews }: { reviews: Review[] }) {
         )}
       </div>
 
-      {average === null ? (
-        <div className="mt-6 flex items-start gap-4 rounded-2xl border border-dashed bg-surface/70 p-5 sm:p-7">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background text-muted-foreground">
-            <MessageSquareText className="size-5" aria-hidden />
-          </span>
-          <div>
-            <h3 className="font-semibold">Sé la primera persona en compartir su experiencia</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              Este producto todavía no recibió opiniones. Cuando haya comentarios de compradores,
-              aparecerán aquí.
-            </p>
+      {externalRating && (
+        <div className="mt-6 rounded-2xl border bg-card p-5 sm:p-7">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className="font-display text-4xl font-bold tracking-tight">
+              {externalRating.rating.toLocaleString("es-AR", {
+                minimumFractionDigits: 1,
+                maximumFractionDigits: 1,
+              })}
+            </span>
+            <div>
+              <ReviewStars value={Math.round(externalRating.rating)} large />
+              <p className="mt-1 text-sm text-muted-foreground">
+                {externalRating.reviewCount.toLocaleString("es-AR")} opiniones publicadas en{" "}
+                {externalRating.source}
+              </p>
+            </div>
           </div>
+          {externalRating.distribution && (
+            <div
+              className="mt-5 grid max-w-xl gap-2"
+              aria-label={`Distribución externa de calificaciones en ${externalRating.source}`}
+            >
+              {[5, 4, 3, 2, 1].map((rating) => {
+                const count = externalRating.distribution?.[rating as 1 | 2 | 3 | 4 | 5] ?? 0;
+                return (
+                  <div
+                    key={rating}
+                    className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center gap-3 text-xs"
+                  >
+                    <span className="flex items-center gap-1 text-muted-foreground">
+                      {rating}
+                      <Star className="size-3 fill-star text-star" aria-hidden />
+                    </span>
+                    <span className="h-2 overflow-hidden rounded-full bg-muted">
+                      <span
+                        className="block h-full rounded-full bg-star"
+                        style={{ width: `${(count / externalRating.reviewCount) * 100}%` }}
+                      />
+                    </span>
+                    <span className="text-right tabular-nums text-muted-foreground">
+                      {count.toLocaleString("es-AR")}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+            Calificación externa; no corresponde a compradores de MATE MÓVIL VARIEDADES.{" "}
+            <a
+              href={externalRating.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-foreground underline underline-offset-4"
+            >
+              Consultar fuente en {externalRating.source}
+            </a>
+          </p>
         </div>
+      )}
+
+      {average === null ? (
+        <article className="mt-6 rounded-2xl border bg-card p-5 sm:p-7">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            Guía editorial
+          </p>
+          <h3 className="mt-2 text-xl font-bold">Análisis del producto</h3>
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-foreground/85">
+            {product.shortDescription}
+          </p>
+          {product.benefits.length > 0 && (
+            <div className="mt-5">
+              <h4 className="font-semibold">Puntos destacados</h4>
+              <ul className="mt-2 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+                {product.benefits.map((benefit) => (
+                  <li key={benefit}>• {benefit}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {product.usage.length > 0 && (
+            <div className="mt-5">
+              <h4 className="font-semibold">Aplicaciones</h4>
+              <ul className="mt-2 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+                {product.usage.map((use) => (
+                  <li key={use}>• {use}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {product.specifications.length > 0 && (
+            <dl className="mt-5 grid gap-x-6 gap-y-3 border-t pt-4 text-sm sm:grid-cols-2">
+              {product.specifications.map(({ label, value }) => (
+                <div key={label} className="flex justify-between gap-4">
+                  <dt className="text-muted-foreground">{label}</dt>
+                  <dd className="text-right font-medium">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <p className="mt-5 border-t pt-4 text-xs leading-relaxed text-muted-foreground">
+            Este contenido es editorial y resume únicamente los datos incluidos en la ficha. Todavía
+            no hay opiniones de compradores de MATE MÓVIL VARIEDADES para este producto.
+          </p>
+        </article>
       ) : (
         <>
           <div className="mt-6 grid gap-6 rounded-2xl border bg-card p-5 sm:grid-cols-[minmax(190px,0.8fr)_1.2fr] sm:p-7">
@@ -171,7 +269,7 @@ export function ProductReviews({ reviews }: { reviews: Review[] }) {
           )}
 
           <ul className="mt-6 divide-y rounded-2xl border bg-card">
-            {reviews.map((review) => (
+            {visibleReviews.map((review) => (
               <li key={review.id} className="p-5 sm:p-7">
                 <article>
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -210,10 +308,27 @@ export function ProductReviews({ reviews }: { reviews: Review[] }) {
                   )}
                   <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 border-t pt-4 text-xs">
                     <span className="font-semibold">{review.author}</span>
+                    {review.source && (
+                      <span className="text-muted-foreground">
+                        Fuente:{" "}
+                        {review.source.url ? (
+                          <a
+                            href={review.source.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="underline underline-offset-2"
+                          >
+                            {review.source.name}
+                          </a>
+                        ) : (
+                          review.source.name
+                        )}
+                      </span>
+                    )}
                     {review.verifiedPurchase && (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 py-1 font-medium text-muted-foreground">
                         <BadgeCheck className="size-3.5 text-buy" aria-hidden />
-                        Compra verificada
+                        Compra verificada en {review.source?.name ?? "la tienda"}
                       </span>
                     )}
                   </div>
@@ -221,6 +336,15 @@ export function ProductReviews({ reviews }: { reviews: Review[] }) {
               </li>
             ))}
           </ul>
+          {reviews.length > visibleReviews.length && (
+            <button
+              type="button"
+              onClick={() => setVisibleReviewCount((count) => count + 8)}
+              className="mt-5 w-full rounded-xl border px-4 py-3 text-sm font-semibold transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Ver más opiniones ({reviews.length - visibleReviews.length} restantes)
+            </button>
+          )}
         </>
       )}
 

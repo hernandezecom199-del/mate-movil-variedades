@@ -1,5 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Armchair, ArrowRight, Boxes, Lightbulb, Wrench, Smartphone } from "lucide-react";
+import {
+  Armchair,
+  ArrowRight,
+  Bath,
+  Boxes,
+  Lightbulb,
+  Smartphone,
+  Trees,
+  Wrench,
+} from "lucide-react";
 import { HomeBanner } from "@/components/home/HomeBanner";
 import { ChristmasAnnouncement } from "@/components/home/ChristmasAnnouncement";
 import { Benefits } from "@/components/home/Benefits";
@@ -8,7 +17,6 @@ import { ProductSection } from "@/components/product/ProductSection";
 import { store } from "@/data/store";
 import {
   getAllCategories,
-  getBestSellers,
   getFeaturedProducts,
   getProductById,
   getProductsOnSale,
@@ -27,6 +35,8 @@ const categoryIcons = {
   smartphone: Smartphone,
   wrench: Wrench,
   lightbulb: Lightbulb,
+  tree: Trees,
+  bath: Bath,
 };
 function Index() {
   const bannerProducts = [
@@ -37,6 +47,7 @@ function Index() {
     const product = getProductById(id);
     return product ? [product] : [];
   });
+  const bannerProductIds = new Set(bannerProducts.map((product) => product.id));
 
   return (
     <>
@@ -87,7 +98,9 @@ function Index() {
         <ProductSection
           title="Ofertas para aprovechar"
           subtitle="Compará precios y encontrá tu mejor opción."
-          products={getProductsOnSale().slice(0, 4)}
+          products={getProductsOnSale()
+            .filter((product) => !product.featured && !bannerProductIds.has(product.id))
+            .slice(0, 4)}
           action={
             <Link
               to="/ofertas"
@@ -99,11 +112,6 @@ function Index() {
           }
         />
       </div>
-      <ProductSection
-        title="Más vendidos"
-        subtitle="Selección de demostración: todavía no hay datos de ventas reales."
-        products={getBestSellers()}
-      />
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 rounded-2xl border p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
           <div>

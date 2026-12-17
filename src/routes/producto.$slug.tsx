@@ -307,7 +307,11 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
           </section>
         )}
         <div className="mt-12">
-          <ProductReviews reviews={product.reviews} />
+          <ProductReviews
+            reviews={product.reviews}
+            externalRating={product.externalRating}
+            product={product}
+          />
         </div>
         <div className="mt-12">
           <ProductFaq items={product.faq} />

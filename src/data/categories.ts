@@ -3,9 +3,9 @@ import type { Category } from "@/types/product";
 export const categories: Category[] = [
   {
     id: "casa",
-    slug: "hogar-y-jardin",
-    name: "Hogar y jardín",
-    description: "Muebles, iluminación y artículos para interiores y exteriores.",
+    slug: "hogar-y-muebles",
+    name: "Hogar y muebles",
+    description: "Muebles y soluciones para organizar y disfrutar tu hogar.",
     icon: "armchair",
   },
   {
@@ -28,5 +28,19 @@ export const categories: Category[] = [
     name: "Iluminación",
     description: "Lámparas de mesa, de pie y de techo.",
     icon: "lightbulb",
+  },
+  {
+    id: "jardin",
+    slug: "jardin-y-exterior",
+    name: "Jardín y exterior",
+    description: "Mobiliario plegable para reuniones y espacios al aire libre.",
+    icon: "tree",
+  },
+  {
+    id: "bano",
+    slug: "bano-y-plomeria",
+    name: "Baño y plomería",
+    description: "Equipamiento y soluciones para el baño y la instalación de agua.",
+    icon: "bath",
   },
 ];

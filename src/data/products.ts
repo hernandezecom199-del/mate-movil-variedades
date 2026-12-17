@@ -59,11 +59,10 @@ export const products: Product[] = [
     "relatedIds": [
       "total166",
       "taladro-makita-con-malet-n-166-piezas",
-      "herolaser",
       "mertec"
     ],
-    "featured": true,
-    "bestSeller": true
+    "featured": false,
+    "bestSeller": false
   },
   {
     "id": "total166",
@@ -74,8 +73,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "Set Taladro Percutor 20V 66Nm Brushless + Herramientas Manuales — 166 Piezas con Maletín",
     "description": [
-      "Set Taladro Percutor 20V 66Nm Brushless + Herramientas Manuales — 166 Piezas con Maletín",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Set TOTAL de 166 piezas que combina un taladro percutor inal?mbrico de 20 V, bater?a, cargador y herramientas manuales en un malet?n.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 9999000,
     "promoPriceCents": 2990000,
@@ -90,12 +89,30 @@ export const products: Product[] = [
     "specifications": [
       {
         "label": "Marca",
-        "value": "Total"
+        "value": "TOTAL"
+      },
+      {
+        "label": "Modelo del set",
+        "value": "THKTHP41667"
+      },
+      {
+        "label": "Herramienta incluida",
+        "value": "Taladro percutor 20 V TIDLI206681"
+      },
+      {
+        "label": "Bater?a",
+        "value": "2,0 Ah"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Taladro percutor inal?mbrico de 20 V.",
+      "Incluye bater?a de 2,0 Ah y cargador.",
+      "Malet?n con herramientas y accesorios de perforaci?n y fijaci?n."
+    ],
+    "usage": [
+      "Tareas dom?sticas de armado, mantenimiento, perforaci?n y fijaci?n."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -103,11 +120,16 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "TOTAL Singapore",
+        "url": "https://www.totalbusiness.com/sg/product/166-pcs-tools-set/THKTHP41667"
+      }
+    ],
     "faq": [],
     "relatedIds": [
       "taladro-dewalt-con-malet-n-166-piezas",
       "taladro-makita-con-malet-n-166-piezas",
-      "herolaser",
       "mertec"
     ],
     "featured": false,
@@ -155,7 +177,6 @@ export const products: Product[] = [
     "relatedIds": [
       "taladro-dewalt-con-malet-n-166-piezas",
       "total166",
-      "herolaser",
       "mertec"
     ],
     "featured": false,
@@ -202,13 +223,11 @@ export const products: Product[] = [
     "reviews": [],
     "faq": [],
     "relatedIds": [
-      "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727",
-      "3287319"
+      "9172432",
+      "9142797"
     ],
-    "featured": true,
-    "bestSeller": true
+    "featured": false,
+    "bestSeller": false
   },
   {
     "id": "sofa-kivenjaja",
@@ -251,13 +270,12 @@ export const products: Product[] = [
     "reviews": [],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
-      "mesa-dobravel-180",
-      "2063727",
-      "3287319"
+      "2057336",
+      "8993696",
+      "2435136"
     ],
-    "featured": true,
-    "bestSeller": true
+    "featured": false,
+    "bestSeller": false
   },
   {
     "id": "jbl-partybox-110",
@@ -268,8 +286,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "JBL PartyBox 110 — Parlante Bluetooth Portátil con Luces LED Sincronizadas, 160 W RMS, Batería de 12 Horas, IPX4, Entrada de Guitarra y Micrófono",
     "description": [
-      "JBL PartyBox 110 — Parlante Bluetooth Portátil con Luces LED Sincronizadas, 160 W RMS, Batería de 12 Horas, IPX4, Entrada de Guitarra y Micrófono",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Parlante port?til JBL con sonido de 160 W, bater?a recargable y un espect?culo de luces LED integrado. Ofrece conexi?n Bluetooth, protecci?n IPX4 contra salpicaduras y entradas para micr?fono y guitarra.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 8999000,
     "promoPriceCents": 2799000,
@@ -285,11 +303,33 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "JBL"
+      },
+      {
+        "label": "Modelo",
+        "value": "PartyBox 110"
+      },
+      {
+        "label": "Potencia de salida",
+        "value": "160 W"
+      },
+      {
+        "label": "Autonom?a declarada",
+        "value": "Hasta 12 horas"
+      },
+      {
+        "label": "Protecci?n",
+        "value": "IPX4"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Potencia de salida de 160 W.",
+      "Hasta 12 horas de reproducci?n, seg?n el fabricante.",
+      "Protecci?n IPX4 y entradas para micr?fono y guitarra."
+    ],
+    "usage": [
+      "Reproducci?n port?til de m?sica en reuniones y eventos."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -297,6 +337,19 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "externalRating": {
+      "rating": 4.6,
+      "reviewCount": 2455,
+      "source": "Walmart",
+      "sourceUrl": "https://business.walmart.com/reviews/product/512669094",
+      "distribution": { "5": 2101, "4": 132, "3": 56, "2": 34, "1": 132 }
+    },
+    "informationSources": [
+      {
+        "name": "JBL",
+        "url": "https://www.jbl.com/JBLPARTYBOX110AM.html"
+      }
+    ],
     "faq": [],
     "relatedIds": [],
     "featured": false,
@@ -307,7 +360,7 @@ export const products: Product[] = [
     "slug": "mesa-plegable-180-cm",
     "name": "Mesa Plegable 180cm — COMPRA 1 LLEVA 2 · para Jardín y Fiestas, se Pliega por la Mitad como Maletín con Asa de Transporte (Soporta 120 kg)",
     "brand": "FoldEase",
-    "categoryId": "casa",
+    "categoryId": "jardin",
     "isExample": true,
     "shortDescription": "Mesa Plegable 180cm — COMPRA 1 LLEVA 2 · para Jardín y Fiestas, se Pliega por la Mitad como Maletín con Asa de Transporte (Soporta 120 kg)",
     "description": [
@@ -338,16 +391,7 @@ export const products: Product[] = [
         "alt": "Mesa plegable — black-version"
       }
     ],
-    "extraImages": [
-      {
-        "src": tablePhoto0.url,
-        "alt": "Mesa plegable — garden-scene"
-      },
-      {
-        "src": tablePhoto1.url,
-        "alt": "Mesa plegable — folded-briefcase"
-      }
-    ],
+    "extraImages": [],
     "variantGroups": [
       {
         "id": "cor",
@@ -391,14 +435,9 @@ export const products: Product[] = [
     ],
     "reviews": [],
     "faq": [],
-    "relatedIds": [
-      "armario-flexhome",
-      "sofa-kivenjaja",
-      "2063727",
-      "3287319"
-    ],
-    "featured": true,
-    "bestSeller": true
+    "relatedIds": [],
+    "featured": false,
+    "bestSeller": false
   },
   {
     "id": "herolaser",
@@ -439,12 +478,7 @@ export const products: Product[] = [
     ],
     "reviews": [],
     "faq": [],
-    "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "mertec"
-    ],
+    "relatedIds": [],
     "featured": false,
     "bestSeller": false
   },
@@ -490,8 +524,7 @@ export const products: Product[] = [
     "relatedIds": [
       "taladro-dewalt-con-malet-n-166-piezas",
       "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
+      "taladro-makita-con-malet-n-166-piezas"
     ],
     "featured": false,
     "bestSeller": false
@@ -499,14 +532,14 @@ export const products: Product[] = [
   {
     "id": "dewalt-dcd",
     "slug": "dewalt-dcd",
-    "name": "Taladro Atornillador Inalámbrico DeWalt 20V DCD771C2 — 2 Baterías, Cargador y Mochila",
+    "name": "Taladro atornillador DeWalt 20V DCD771C2 ? 2 bater?as, cargador y bolso",
     "brand": "DeWalt",
     "categoryId": "herramientas",
     "isExample": true,
-    "shortDescription": "Taladro Atornillador Inalámbrico DeWalt 20V DCD771C2 — 2 Baterías, Cargador y Mochila",
+    "shortDescription": "Taladro atornillador compacto DCD771C2 con dos bater?as, cargador y bolso de transporte.",
     "description": [
-      "Taladro Atornillador Inalámbrico DeWalt 20V DCD771C2 — 2 Baterías, Cargador y Mochila",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Kit inal?mbrico DeWalt DCD771C2 para perforaci?n y atornillado, con dos bater?as de 20 V, cargador y bolso.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 5999000,
     "promoPriceCents": 3999000,
@@ -522,11 +555,37 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "DeWalt"
+      },
+      {
+        "label": "Modelo",
+        "value": "DCD771C2"
+      },
+      {
+        "label": "Voltaje",
+        "value": "20 V MAX"
+      },
+      {
+        "label": "Bater?as incluidas",
+        "value": "2"
+      },
+      {
+        "label": "Velocidades sin carga",
+        "value": "0?450 / 0?1.500 rpm"
+      },
+      {
+        "label": "Mandril",
+        "value": "13 mm"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Dos bater?as de 20 V para alternar durante el trabajo.",
+      "Transmisi?n de dos velocidades: 0?450 y 0?1.500 rpm.",
+      "Mandril de 13 mm y bolso de transporte."
+    ],
+    "usage": [
+      "Perforaci?n y atornillado en tareas dom?sticas y de mantenimiento."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -534,12 +593,18 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "DeWalt",
+        "url": "https://www.dewalt.com/en-us/product/dcd771c2/20v-max-compact-drilldriver-kit-2-batteries"
+      }
+    ],
     "faq": [],
     "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
+      "3258874",
+      "2634112",
+      "total-500",
+      "maxtool"
     ],
     "featured": false,
     "bestSeller": false
@@ -553,8 +618,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "Hidrolavadora Vertical Koblenz 1650 PSI HL-270 V — Motor 1400W con Sistema Total Stop",
     "description": [
-      "Hidrolavadora Vertical Koblenz 1650 PSI HL-270 V — Motor 1400W con Sistema Total Stop",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Hidrolavadora el?ctrica vertical Koblenz HL-270 V para limpieza dom?stica de veh?culos y superficies exteriores. Incluye accesorios para conectar la manguera y dirigir el chorro.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 8999000,
     "promoPriceCents": 6499000,
@@ -570,11 +635,33 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Koblenz"
+      },
+      {
+        "label": "Modelo",
+        "value": "HL-270 V"
+      },
+      {
+        "label": "Presi?n m?xima",
+        "value": "1.650 PSI"
+      },
+      {
+        "label": "Caudal",
+        "value": "4,5 l/min"
+      },
+      {
+        "label": "Parada autom?tica",
+        "value": "S?"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Presi?n m?xima declarada de 1.650 PSI.",
+      "Parada autom?tica y almacenamiento integrado para accesorios.",
+      "Incluye manguera de alta presi?n, pistola y boquillas."
+    ],
+    "usage": [
+      "Limpieza de veh?culos, patios y superficies resistentes al agua."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -582,13 +669,14 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
-    "faq": [],
-    "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
+    "informationSources": [
+      {
+        "name": "Koblenz",
+        "url": "https://koblenz.com/products/hl-270-v-1650-psi-electric-pressure-washer"
+      }
     ],
+    "faq": [],
+    "relatedIds": [],
     "featured": false,
     "bestSeller": false
   },
@@ -632,14 +720,9 @@ export const products: Product[] = [
     ],
     "reviews": [],
     "faq": [],
-    "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
-    ],
+    "relatedIds": [],
     "featured": true,
-    "bestSeller": true
+    "bestSeller": false
   },
   {
     "id": "3258874",
@@ -650,8 +733,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "Taladro Percutor Bosch GSB 13 RE 750W — Mandril 13mm con Maletín",
     "description": [
-      "Taladro Percutor Bosch GSB 13 RE 750W — Mandril 13mm con Maletín",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Taladro percutor Bosch GSB 13 RE de uso con cable, con motor de 750 W, velocidad variable y mandril de 13 mm. La ficha de referencia anuncia un malet?n.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 58599900,
     "promoPriceCents": 49809900,
@@ -667,11 +750,29 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Bosch"
+      },
+      {
+        "label": "Modelo",
+        "value": "GSB 13 RE"
+      },
+      {
+        "label": "Potencia",
+        "value": "750 W"
+      },
+      {
+        "label": "Mandril",
+        "value": "13 mm"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Motor de 750 W.",
+      "Velocidad variable y bot?n de bloqueo para trabajo continuo.",
+      "Dise?ado para perforaci?n con y sin percusi?n."
+    ],
+    "usage": [
+      "Perforaci?n en madera, metal, mamposter?a y hormig?n con el accesorio adecuado."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -679,12 +780,18 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Bosch Professional",
+        "url": "https://www.bosch-professional.com/middle-east/en/products/gsb-13re-0601217671"
+      }
+    ],
     "faq": [],
     "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
+      "dewalt-dcd",
+      "2634112",
+      "total-500",
+      "maxtool"
     ],
     "featured": false,
     "bestSeller": false
@@ -729,10 +836,10 @@ export const products: Product[] = [
     "reviews": [],
     "faq": [],
     "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
+      "dewalt-dcd",
+      "3258874",
+      "total-500",
+      "maxtool"
     ],
     "featured": false,
     "bestSeller": false
@@ -740,20 +847,20 @@ export const products: Product[] = [
   {
     "id": "2479885",
     "slug": "2479885",
-    "name": "Sierra Circular Bosch PKS 40 1400W — Disco 160mm con Guía Paralela y Maletín",
+    "name": "Sierra Circular Bosch PKS 40 850W — Disco 130mm",
     "brand": "Bosch",
     "categoryId": "herramientas",
     "isExample": true,
-    "shortDescription": "Sierra Circular Bosch PKS 40 1400W — Disco 160mm con Guía Paralela y Maletín",
+    "shortDescription": "Sierra circular compacta Bosch PKS 40 de 850W con disco de 130mm y profundidad de corte de hasta 40mm",
     "description": [
-      "Sierra Circular Bosch PKS 40 1400W — Disco 160mm con Guía Paralela y Maletín",
+      "Sierra circular compacta para cortes rectos y en ángulo en madera. El modelo PKS 40 tiene una potencia nominal de 850W y admite discos de hasta 130mm.",
       "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
     ],
     "originalPriceCents": 19899900,
     "promoPriceCents": 13859900,
     "images": [
       {
-        "alt": "Sierra Circular Bosch 1400W"
+        "alt": "Sierra circular Bosch PKS 40"
       }
     ],
     "extraImages": [],
@@ -763,6 +870,28 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Bosch"
+      },
+      {
+        "label": "Potencia nominal",
+        "value": "850 W"
+      },
+      {
+        "label": "Diámetro máximo del disco",
+        "value": "130 mm"
+      },
+      {
+        "label": "Profundidad de corte a 0°",
+        "value": "40 mm"
+      },
+      {
+        "label": "Profundidad de corte a 45°",
+        "value": "26 mm"
+      }
+    ],
+    "informationSources": [
+      {
+        "name": "Bosch DIY",
+        "url": "https://www.bosch-diy.com/es/es/p/pks-40-06033c5000920"
       }
     ],
     "boxContents": [],
@@ -777,10 +906,8 @@ export const products: Product[] = [
     "reviews": [],
     "faq": [],
     "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
+      "3398250",
+      "3293769"
     ],
     "featured": false,
     "bestSeller": false
@@ -794,8 +921,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "Amoladora Angular Bosch GWS 770 M14 770W — Disco 115mm y Accesorios",
     "description": [
-      "Amoladora Angular Bosch GWS 770 M14 770W — Disco 115mm y Accesorios",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Amoladora angular Bosch GWS 770 para tareas de corte, desbaste y lijado con accesorios compatibles. El modelo GWS 770 especificado por Bosch utiliza motor de 770 W y discos de 115 mm.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 8129900,
     "promoPriceCents": 6503900,
@@ -811,11 +938,37 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Bosch"
+      },
+      {
+        "label": "Modelo",
+        "value": "GWS 770"
+      },
+      {
+        "label": "Potencia",
+        "value": "770 W"
+      },
+      {
+        "label": "Velocidad sin carga",
+        "value": "12.000 rpm"
+      },
+      {
+        "label": "Di?metro del disco",
+        "value": "115 mm"
+      },
+      {
+        "label": "Rosca del eje",
+        "value": "M14"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Motor de 770 W.",
+      "Velocidad en vac?o de 12.000 rpm.",
+      "Compatible con discos de 115 mm y eje M14."
+    ],
+    "usage": [
+      "Corte, desbaste y lijado de materiales compatibles con el disco elegido."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -823,12 +976,16 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Cat?logo Bosch Professional",
+        "url": "https://www.bosch-professional.com/br/media/country_content/specials/catalogo/catalogo_de_produtos_bosch-_web-compactado.pdf"
+      }
+    ],
     "faq": [],
     "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
+      "2479885",
+      "3293769"
     ],
     "featured": false,
     "bestSeller": false
@@ -842,8 +999,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "Amoladora Angular Bosch GWS 25-180 2500W — Profesional Disco 180mm con Maletín",
     "description": [
-      "Amoladora Angular Bosch GWS 25-180 2500W — Profesional Disco 180mm con Maletín",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Amoladora angular Bosch GWS 25-180 con motor de 2.500 W y disco de 180 mm. La ficha del fabricante corresponde a la variante GWS 25-180.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 41599900,
     "promoPriceCents": 33279900,
@@ -859,11 +1016,29 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Bosch"
+      },
+      {
+        "label": "Modelo",
+        "value": "GWS 25-180"
+      },
+      {
+        "label": "Potencia",
+        "value": "2.500 W"
+      },
+      {
+        "label": "Di?metro del disco",
+        "value": "180 mm"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Potencia nominal de 2.500 W.",
+      "Disco de 180 mm.",
+      "Dise?ada para corte y desbaste con accesorios compatibles."
+    ],
+    "usage": [
+      "Corte y desbaste de materiales compatibles, utilizando el disco y la protecci?n adecuados."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -871,12 +1046,16 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Bosch Professional Argentina",
+        "url": "https://www.bosch-professional.com/ar/es/products/gws-25-180-06018F30H0"
+      }
+    ],
     "faq": [],
     "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
+      "2479885",
+      "3398250"
     ],
     "featured": false,
     "bestSeller": false
@@ -890,8 +1069,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "Kit Inalámbrico Bosch GSB 185-LI + GWS 180-LI 18V — 2 Baterías y Cargador",
     "description": [
-      "Kit Inalámbrico Bosch GSB 185-LI + GWS 180-LI 18V — 2 Baterías y Cargador",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Combo inal?mbrico Bosch de taladro percutor GSB 185-LI y amoladora GWS 180-LI, ambos de 18 V. La ficha consultada indica dos bater?as y cargador.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 37999900,
     "promoPriceCents": 18999900,
@@ -906,12 +1085,34 @@ export const products: Product[] = [
     "specifications": [
       {
         "label": "Marca",
-        "value": "Bosch"
+        "value": "Bosch Professional"
+      },
+      {
+        "label": "Herramientas",
+        "value": "GSB 185-LI + GWS 180-LI"
+      },
+      {
+        "label": "Voltaje",
+        "value": "18 V"
+      },
+      {
+        "label": "Bater?as incluidas",
+        "value": "2"
+      },
+      {
+        "label": "Cargador",
+        "value": "GAL 18V-40"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Incluye taladro percutor y amoladora angular.",
+      "Dos bater?as de 18 V y cargador incluidos seg?n la ficha del combo.",
+      "Dos herramientas para perforaci?n, atornillado, corte y desbaste."
+    ],
+    "usage": [
+      "Proyectos de instalaci?n, mantenimiento y trabajo en metal y mamposter?a con accesorios adecuados."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -919,12 +1120,18 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Tienda Bosch Herramientas Argentina",
+        "url": "https://www.ar.tiendaboschonline.com/combo-bosch-taladro-gsb-185-li--amoladora-gws-180-li-18v-2b/p"
+      }
+    ],
     "faq": [],
     "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
+      "dewalt-dcd",
+      "3258874",
+      "2634112",
+      "total-500"
     ],
     "featured": false,
     "bestSeller": false
@@ -969,10 +1176,10 @@ export const products: Product[] = [
     "reviews": [],
     "faq": [],
     "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
+      "dewalt-dcd",
+      "3258874",
+      "2634112",
+      "maxtool"
     ],
     "featured": false,
     "bestSeller": false
@@ -1017,10 +1224,10 @@ export const products: Product[] = [
     "reviews": [],
     "faq": [],
     "relatedIds": [
-      "taladro-dewalt-con-malet-n-166-piezas",
-      "total166",
-      "taladro-makita-con-malet-n-166-piezas",
-      "herolaser"
+      "dewalt-dcd",
+      "3258874",
+      "2634112",
+      "total-500"
     ],
     "featured": false,
     "bestSeller": false
@@ -1066,13 +1273,13 @@ export const products: Product[] = [
     "reviews": [],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
-      "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "3287319"
+      "3287319",
+      "9121234",
+      "2063778",
+      "9130810"
     ],
     "featured": true,
-    "bestSeller": true
+    "bestSeller": false
   },
   {
     "id": "3287319",
@@ -1115,13 +1322,13 @@ export const products: Product[] = [
     "reviews": [],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
-      "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "2063727",
+      "9121234",
+      "2063778",
+      "9130810"
     ],
     "featured": true,
-    "bestSeller": true
+    "bestSeller": false
   },
   {
     "id": "9121234",
@@ -1164,13 +1371,13 @@ export const products: Product[] = [
     "reviews": [],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
-      "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "2063727",
+      "3287319",
+      "2063778",
+      "9130810"
     ],
     "featured": true,
-    "bestSeller": true
+    "bestSeller": false
   },
   {
     "id": "2063778",
@@ -1213,13 +1420,13 @@ export const products: Product[] = [
     "reviews": [],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
-      "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "2063727",
+      "3287319",
+      "9121234",
+      "9130810"
     ],
-    "featured": true,
-    "bestSeller": true
+    "featured": false,
+    "bestSeller": false
   },
   {
     "id": "9130810",
@@ -1262,13 +1469,13 @@ export const products: Product[] = [
     "reviews": [],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
-      "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "2063727",
+      "3287319",
+      "9121234",
+      "2063778"
     ],
-    "featured": true,
-    "bestSeller": true
+    "featured": false,
+    "bestSeller": false
   },
   {
     "id": "2057336",
@@ -1279,8 +1486,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "Futón Pillow 3 cuerpos 1 plaza y media almendra",
     "description": [
-      "Futón Pillow 3 cuerpos 1 plaza y media almendra",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Fut?n Pillow de tres cuerpos en color almendra, con estructura de madera y tapizado de tela. Su respaldo ofrece dos posiciones y el dise?o se convierte en cama.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 71999900,
     "promoPriceCents": 57599900,
@@ -1296,11 +1503,37 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Just Home Collection"
+      },
+      {
+        "label": "Modelo",
+        "value": "Pillow"
+      },
+      {
+        "label": "Dimensiones",
+        "value": "187 ? 96 ? 88 cm"
+      },
+      {
+        "label": "Tapizado",
+        "value": "Tela color almendra"
+      },
+      {
+        "label": "Estructura",
+        "value": "Madera"
+      },
+      {
+        "label": "Peso m?ximo soportado",
+        "value": "240 kg"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Estructura de madera y tapizado de tela.",
+      "Respaldo con dos posiciones.",
+      "Peso m?ximo soportado publicado: 240 kg."
+    ],
+    "usage": [
+      "Asiento para sala de estar y cama auxiliar para visitas."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -1308,12 +1541,17 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Sodimac Argentina",
+        "url": "https://www.sodimac.com.ar/sodimac-ar/product/2057336/futon-pillow-3-cuerpos-1-plaza-y-media-almendra/2057336/"
+      }
+    ],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
       "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "8993696",
+      "2435136"
     ],
     "featured": false,
     "bestSeller": false
@@ -1327,8 +1565,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "Futón Tunes 3 cuerpos 2 plazas beige",
     "description": [
-      "Futón Tunes 3 cuerpos 2 plazas beige",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Fut?n Tunes de tres cuerpos y dos plazas en color beige, con estructura de madera, tapizado de tela y respaldo reclinable en varias posiciones.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 31999900,
     "promoPriceCents": 25599900,
@@ -1344,11 +1582,37 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Just Home Collection"
+      },
+      {
+        "label": "Modelo",
+        "value": "Tunes"
+      },
+      {
+        "label": "Dimensiones plegado",
+        "value": "172 ? 96 ? 77 cm"
+      },
+      {
+        "label": "Tapizado",
+        "value": "Tela beige"
+      },
+      {
+        "label": "Estructura",
+        "value": "Madera"
+      },
+      {
+        "label": "Peso m?ximo soportado",
+        "value": "250 kg"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Estructura de madera y tapizado beige.",
+      "Respaldo con posiciones reclinables.",
+      "Peso m?ximo soportado publicado: 250 kg."
+    ],
+    "usage": [
+      "Asiento para sala y cama auxiliar para dos plazas."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -1356,12 +1620,17 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Sodimac Argentina",
+        "url": "https://www.sodimac.com.ar/sodimac-ar/product/8993696/futon-tunes-3-cuerpos-2-plazas-beige/8993696/"
+      }
+    ],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
       "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "2057336",
+      "2435136"
     ],
     "featured": false,
     "bestSeller": false
@@ -1375,8 +1644,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "Juego de comedor Roberta 1 mesa + 4 sillas",
     "description": [
-      "Juego de comedor Roberta 1 mesa + 4 sillas",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Juego de comedor Roberta con mesa rectangular para cuatro personas y cuatro sillas tapizadas en microfibra beige. La mesa combina cubierta y estructura de MDF.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 159999900,
     "promoPriceCents": 87999900,
@@ -1392,11 +1661,37 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Just Home Collection"
+      },
+      {
+        "label": "Modelo",
+        "value": "Roberta"
+      },
+      {
+        "label": "Mesa",
+        "value": "150 ? 90 ? 75 cm"
+      },
+      {
+        "label": "Cubierta y estructura de mesa",
+        "value": "MDF"
+      },
+      {
+        "label": "Sillas",
+        "value": "4, estructura de madera y tapizado de microfibra beige"
+      },
+      {
+        "label": "Armado",
+        "value": "Requiere armado"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Mesa de 150 ? 90 ? 75 cm.",
+      "Cuatro sillas con tapizado de microfibra beige y estructura de madera.",
+      "Requiere armado."
+    ],
+    "usage": [
+      "Comedor para cuatro personas en el hogar."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -1404,12 +1699,16 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Sodimac Argentina",
+        "url": "https://www.sodimac.com.ar/sodimac-ar/product/9172432/juego-de-comedor-roberta-1-mesa-4-sillas/9172432/"
+      }
+    ],
     "faq": [],
     "relatedIds": [
       "armario-flexhome",
-      "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "9142797"
     ],
     "featured": false,
     "bestSeller": false
@@ -1423,8 +1722,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "Juego de comedor Suva 1 mesa + 4 sillas",
     "description": [
-      "Juego de comedor Suva 1 mesa + 4 sillas",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Juego de comedor Suva para cuatro personas, con mesa rectangular color caf? y cuatro sillas grises de estructura de acero y tapizado de poli?ster.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 45989900,
     "promoPriceCents": 29893900,
@@ -1440,11 +1739,41 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Just Home Collection"
+      },
+      {
+        "label": "Modelo",
+        "value": "Suva"
+      },
+      {
+        "label": "Mesa",
+        "value": "110 ? 70 ? 75 cm"
+      },
+      {
+        "label": "Sillas",
+        "value": "4 de 43 ? 41 ? 76 cm"
+      },
+      {
+        "label": "Cubierta de mesa",
+        "value": "Melamina"
+      },
+      {
+        "label": "Estructura de sillas",
+        "value": "Acero"
+      },
+      {
+        "label": "Tapizado",
+        "value": "Poli?ster gris"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Mesa de 110 ? 70 ? 75 cm con cubierta de melamina.",
+      "Cuatro sillas con estructura de acero y tapizado de poli?ster.",
+      "Requiere armado."
+    ],
+    "usage": [
+      "Comedor para cuatro personas en el hogar."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -1452,12 +1781,16 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Sodimac Argentina",
+        "url": "https://www.sodimac.com.ar/sodimac-ar/product/9142797/juego-de-comedor-suva-1-mesa-4-sillas/9142797/"
+      }
+    ],
     "faq": [],
     "relatedIds": [
       "armario-flexhome",
-      "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "9172432"
     ],
     "featured": false,
     "bestSeller": false
@@ -1467,12 +1800,12 @@ export const products: Product[] = [
     "slug": "1293540",
     "name": "Bomba presurizadora 1/4 HP 14 m SFL 14",
     "brand": "Rowa",
-    "categoryId": "casa",
+    "categoryId": "bano",
     "isExample": true,
     "shortDescription": "Bomba presurizadora 1/4 HP 14 m SFL 14",
     "description": [
-      "Bomba presurizadora 1/4 HP 14 m SFL 14",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Bomba presurizadora Rowa SFL 14 de 1/4 HP, dise?ada para instalaciones residenciales con columna de agua positiva. La ficha consultada indica una altura m?xima de elevaci?n de 14 m.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 56679900,
     "promoPriceCents": 50999900,
@@ -1488,11 +1821,37 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Rowa"
+      },
+      {
+        "label": "Modelo",
+        "value": "SFL 14"
+      },
+      {
+        "label": "Potencia",
+        "value": "1/4 HP"
+      },
+      {
+        "label": "Altura m?xima",
+        "value": "14 m.c.a."
+      },
+      {
+        "label": "Caudal m?ximo",
+        "value": "3.500 l/h"
+      },
+      {
+        "label": "Voltaje publicado",
+        "value": "220 V"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Potencia de 1/4 HP.",
+      "Altura m?xima de elevaci?n publicada: 14 m.",
+      "Caudal m?ximo publicado: 3.500 l/h."
+    ],
+    "usage": [
+      "Presurizaci?n de instalaciones de agua residenciales compatibles."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -1500,12 +1859,16 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Sodimac Argentina",
+        "url": "https://www.sodimac.com.ar/sodimac-ar/product/1293540/bomba-presurizadora-1-4-hp-14-m-sfl-14/1293540/"
+      }
+    ],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
-      "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "2645335",
+      "2501066"
     ],
     "featured": false,
     "bestSeller": false
@@ -1515,12 +1878,12 @@ export const products: Product[] = [
     "slug": "2645335",
     "name": "Kit inodoro largo Bari con depósito, asiento y accesorios blanco",
     "brand": "Ferrum",
-    "categoryId": "casa",
+    "categoryId": "bano",
     "isExample": true,
     "shortDescription": "Kit inodoro largo Bari con depósito, asiento y accesorios blanco",
     "description": [
-      "Kit inodoro largo Bari con depósito, asiento y accesorios blanco",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Kit Ferrum Bari de loza sanitaria blanca que incluye inodoro largo, dep?sito de apoyar de doble descarga, asiento pl?stico y accesorios de instalaci?n.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 49999900,
     "promoPriceCents": 42999900,
@@ -1536,11 +1899,33 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Ferrum"
+      },
+      {
+        "label": "L?nea",
+        "value": "Bari"
+      },
+      {
+        "label": "Material",
+        "value": "Loza sanitaria"
+      },
+      {
+        "label": "Descarga",
+        "value": "Doble, 3 y 6 litros"
+      },
+      {
+        "label": "Incluye",
+        "value": "Inodoro largo, dep?sito, asiento y accesorios"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Dep?sito con doble descarga de 3 y 6 litros.",
+      "Kit con inodoro, dep?sito, asiento, descarga, fijaci?n y flexibles.",
+      "Garant?a publicada por la fuente: 10 a?os."
+    ],
+    "usage": [
+      "Equipamiento para ba?o con descarga a piso."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -1548,12 +1933,16 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Sodimac Argentina",
+        "url": "https://www.sodimac.com.ar/sodimac-ar/product/2645335/kit-inodoro-largo-bari-con-deposito-asiento-y-accesorios-blanco/2645335/"
+      }
+    ],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
-      "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "1293540",
+      "2501066"
     ],
     "featured": false,
     "bestSeller": false
@@ -1563,12 +1952,12 @@ export const products: Product[] = [
     "slug": "2501066",
     "name": "Mampara de baño al piso corrediza ajustable 6 mm 135-150 x 185",
     "brand": "Sensi D'Acqua",
-    "categoryId": "casa",
+    "categoryId": "bano",
     "isExample": true,
     "shortDescription": "Mampara de baño al piso corrediza ajustable 6 mm 135-150 x 185",
     "description": [
-      "Mampara de baño al piso corrediza ajustable 6 mm 135-150 x 185",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Mampara corrediza Sensi D?Acqua de vidrio templado de 6 mm, ajustable para anchos de 135 a 150 cm y altura de 185 cm.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 37199900,
     "promoPriceCents": 26999900,
@@ -1583,12 +1972,38 @@ export const products: Product[] = [
     "specifications": [
       {
         "label": "Marca",
-        "value": "Sensi D'Acqua"
+        "value": "Sensi D?Acqua"
+      },
+      {
+        "label": "Tipo",
+        "value": "Mampara corrediza"
+      },
+      {
+        "label": "Ancho ajustable",
+        "value": "135?150 cm"
+      },
+      {
+        "label": "Alto",
+        "value": "185 cm"
+      },
+      {
+        "label": "Espesor de vidrio",
+        "value": "6 mm"
+      },
+      {
+        "label": "Vidrio",
+        "value": "Templado"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Vidrio templado de 6 mm.",
+      "Ancho ajustable de 135 a 150 cm.",
+      "Apertura corrediza y terminaci?n cromada seg?n la ficha de producto."
+    ],
+    "usage": [
+      "Cerramiento para ducha, sujeto a las dimensiones del espacio y a una instalaci?n adecuada."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -1596,12 +2011,16 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Sodimac Argentina",
+        "url": "https://www.sodimac.com.ar/sodimac-ar/product/2501066/mampara-de-bano-al-piso-corrediza-ajustable-6-mm-135-150-x-185/2501066/"
+      }
+    ],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
-      "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "1293540",
+      "2645335"
     ],
     "featured": false,
     "bestSeller": false
@@ -1615,8 +2034,8 @@ export const products: Product[] = [
     "isExample": true,
     "shortDescription": "Sillón individual reclinable Portofino de microfibra beige",
     "description": [
-      "Sillón individual reclinable Portofino de microfibra beige",
-      "Producto del catálogo de referencia. Precio y disponibilidad pendientes de confirmación por la tienda."
+      "Sill?n individual reclinable Portofino en microfibra beige, con estructura de madera y metal y relleno de espuma sint?tica.",
+      "Producto del cat?logo de referencia. Precio y disponibilidad pendientes de confirmaci?n por la tienda."
     ],
     "originalPriceCents": 59599900,
     "promoPriceCents": 47679900,
@@ -1632,11 +2051,37 @@ export const products: Product[] = [
       {
         "label": "Marca",
         "value": "Just Home Collection"
+      },
+      {
+        "label": "Modelo",
+        "value": "Portofino BT-70620"
+      },
+      {
+        "label": "Dimensiones",
+        "value": "103 ? 84 ? 92 cm"
+      },
+      {
+        "label": "Dimensiones reclinado",
+        "value": "103 ? 162 cm"
+      },
+      {
+        "label": "Tapizado",
+        "value": "Microfibra beige"
+      },
+      {
+        "label": "Peso m?ximo soportado",
+        "value": "120 kg"
       }
     ],
     "boxContents": [],
-    "benefits": [],
-    "usage": [],
+    "benefits": [
+      "Respaldo reclinable.",
+      "Tapizado de microfibra beige y estructura de madera y metal.",
+      "Peso m?ximo soportado publicado: 120 kg."
+    ],
+    "usage": [
+      "Asiento individual de descanso para espacios interiores."
+    ],
     "shipping": [
       "Cobertura, costo y plazo de entrega pendientes de confirmación."
     ],
@@ -1644,12 +2089,17 @@ export const products: Product[] = [
       "Condiciones de garantía pendientes de confirmación."
     ],
     "reviews": [],
+    "informationSources": [
+      {
+        "name": "Sodimac Argentina",
+        "url": "https://www.sodimac.com.ar/sodimac-ar/product/2435136/sillon-individual-reclinable-portofino-de-microfibra-beige/2435136/"
+      }
+    ],
     "faq": [],
     "relatedIds": [
-      "armario-flexhome",
       "sofa-kivenjaja",
-      "mesa-dobravel-180",
-      "2063727"
+      "2057336",
+      "8993696"
     ],
     "featured": false,
     "bestSeller": false
