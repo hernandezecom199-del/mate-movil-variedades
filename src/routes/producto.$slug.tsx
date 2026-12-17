@@ -15,7 +15,6 @@ import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductInfoTabs } from "@/components/product/ProductInfoTabs";
 import { ProductFaq } from "@/components/product/ProductFaq";
 import { ProductReviews } from "@/components/product/ProductReviews";
-import { ProductImageView } from "@/components/product/ProductImageView";
 import { ProductSection } from "@/components/product/ProductSection";
 import { PriceBlock } from "@/components/product/PriceBlock";
 import { QuantitySelector } from "@/components/product/QuantitySelector";
@@ -264,18 +263,6 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
                 </li>
               ))}
             </ul>
-          </section>
-        )}
-        {product.extraImages.length > 0 && (
-          <section className="mt-12">
-            <h2 className="mb-5 text-2xl font-bold">Mirá el producto en detalle</h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {product.extraImages.map((image) => (
-                <div key={image.alt} className="aspect-[4/3] overflow-hidden rounded-xl border">
-                  <ProductImageView image={image} />
-                </div>
-              ))}
-            </div>
           </section>
         )}
         {product.usage.length > 0 && (

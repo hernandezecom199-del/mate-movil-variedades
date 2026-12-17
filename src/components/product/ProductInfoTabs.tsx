@@ -1,4 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ProductImageView } from "@/components/product/ProductImageView";
 import type { Product } from "@/types/product";
 
 const triggerClass =
@@ -17,6 +18,14 @@ function TextList({ items, empty }: { items: string[]; empty: string }) {
 
 /** Abas de informações do produto: descrição, especificações, embalagem, entrega e garantia. */
 export function ProductInfoTabs({ product }: { product: Product }) {
+  const descriptionImages = Array.from(
+    new Map(
+      [...product.images, ...product.extraImages]
+        .filter((image) => image.src)
+        .map((image) => [image.src, image] as const),
+    ).values(),
+  );
+
   return (
     <Tabs defaultValue="descricao" className="w-full">
       <TabsList className="h-auto w-full justify-start overflow-x-auto rounded-none border-b bg-transparent p-0">
@@ -42,6 +51,18 @@ export function ProductInfoTabs({ product }: { product: Product }) {
           {product.description.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
+          {descriptionImages.length > 0 && (
+            <div className="grid gap-4 pt-2 sm:grid-cols-2">
+              {descriptionImages.map((image) => (
+                <figure
+                  key={image.src}
+                  className="aspect-[4/3] overflow-hidden rounded-xl border bg-surface"
+                >
+                  <ProductImageView image={image} className="object-contain" />
+                </figure>
+              ))}
+            </div>
+          )}
         </TabsContent>
         <TabsContent value="especificacoes" className="mt-0">
           {product.specifications.length === 0 ? (
