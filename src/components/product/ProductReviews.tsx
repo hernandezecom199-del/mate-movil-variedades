@@ -88,7 +88,7 @@ export function ProductReviews({
             Experiências de compra
           </p>
           <h2 id="avaliacoes-titulo" className="mt-2 text-2xl font-bold sm:text-3xl">
-            Opiniones y análisis del producto
+            Reseñas y opiniones del producto
           </h2>
         </div>
         {reviews.length > 0 && (
@@ -161,10 +161,17 @@ export function ProductReviews({
 
       {average === null ? (
         <article className="mt-6 rounded-2xl border bg-card p-5 sm:p-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            Guía editorial
-          </p>
-          <h3 className="mt-2 text-xl font-bold">Análisis del producto</h3>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                Reseña editorial de Mate Móvil
+              </p>
+              <h3 className="mt-2 text-xl font-bold">Evaluación del producto</h3>
+            </div>
+            <span className="rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium text-muted-foreground">
+              Contenido de la tienda · no es una opinión de comprador
+            </span>
+          </div>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-foreground/85">
             {product.shortDescription}
           </p>
@@ -199,8 +206,9 @@ export function ProductReviews({
             </dl>
           )}
           <p className="mt-5 border-t pt-4 text-xs leading-relaxed text-muted-foreground">
-            Este contenido es editorial y resume únicamente los datos incluidos en la ficha. Todavía
-            no hay opiniones de compradores de MATE MÓVIL VARIEDADES para este producto.
+            Esta reseña editorial se basa únicamente en la información publicada en la ficha. No
+            contiene experiencias, compras ni calificaciones inventadas. Las opiniones de
+            compradores aparecerán aquí cuando la tienda las reciba.
           </p>
         </article>
       ) : (
