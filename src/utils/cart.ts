@@ -3,6 +3,8 @@ import type { Product } from "@/types/product";
 
 /** Limite de unidades por item quando o estoque não é informado. */
 export const MAX_QUANTITY_WITHOUT_STOCK = 99;
+export const GIFT_WRAP_SELECTION_KEY = "giftWrap";
+export const GIFT_WRAP_OPTION_ID = "gift";
 
 export type SelectionCheck = { ok: true } | { ok: false; reason: string };
 
@@ -35,6 +37,12 @@ export function validateSelection(
   }
   const groupIds = new Set(product.variantGroups.map((group) => group.id));
   for (const key of Object.keys(selection)) {
+    if (key === GIFT_WRAP_SELECTION_KEY) {
+      if (selection[key] !== GIFT_WRAP_OPTION_ID) {
+        return { ok: false, reason: "Opción inválida para este producto." };
+      }
+      continue;
+    }
     if (!groupIds.has(key)) return { ok: false, reason: "Opción inválida para este producto." };
   }
   for (const group of product.variantGroups) {
@@ -58,13 +66,16 @@ export function describeSelection(
   product: Pick<Product, "variantGroups">,
   selection: VariantSelection,
 ): string {
-  return product.variantGroups
+  const labels = product.variantGroups
     .map((group) => {
       const option = group.options.find((item) => item.id === selection[group.id]);
       return option ? `${group.name}: ${option.label}` : null;
     })
-    .filter((text): text is string => text !== null)
-    .join(" · ");
+    .filter((text): text is string => text !== null);
+  if (selection[GIFT_WRAP_SELECTION_KEY] === GIFT_WRAP_OPTION_ID) {
+    labels.push("Embalaje para regalo");
+  }
+  return labels.join(" · ");
 }
 
 /** Primeira opção disponível de cada grupo, para já abrir a página com uma escolha válida. */

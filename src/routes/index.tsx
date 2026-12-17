@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Armchair, ArrowRight, Boxes, Lightbulb, Wrench, Smartphone } from "lucide-react";
 import { HomeBanner } from "@/components/home/HomeBanner";
+import { ChristmasAnnouncement } from "@/components/home/ChristmasAnnouncement";
 import { Benefits } from "@/components/home/Benefits";
 import { Newsletter } from "@/components/home/Newsletter";
 import { ProductSection } from "@/components/product/ProductSection";
@@ -39,6 +40,7 @@ function Index() {
 
   return (
     <>
+      <ChristmasAnnouncement />
       <HomeBanner products={bannerProducts} />
       <section className="mx-auto max-w-7xl px-4 pb-9 pt-3 sm:px-6">
         <div className="mb-5 flex items-center justify-between">

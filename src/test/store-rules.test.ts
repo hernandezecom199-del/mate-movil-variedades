@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { products } from "@/data/products";
-import { cartItemKey, computeTotals, defaultSelection, validateSelection } from "@/utils/cart";
+import {
+  cartItemKey,
+  computeTotals,
+  defaultSelection,
+  describeSelection,
+  GIFT_WRAP_OPTION_ID,
+  GIFT_WRAP_SELECTION_KEY,
+  validateSelection,
+} from "@/utils/cart";
 import {
   currentPriceCents,
   discountPercent,
@@ -78,6 +86,15 @@ describe("Regras do carrinho e variantes", () => {
     expect(cartItemKey(table.id, { cor: "branca" })).not.toBe(
       cartItemKey(table.id, { cor: "preta" }),
     );
+  });
+  it("guarda a opção de embalagem para presente sem alterar o preço", () => {
+    const giftSelection = { cor: "branca", [GIFT_WRAP_SELECTION_KEY]: GIFT_WRAP_OPTION_ID };
+    expect(validateSelection(table, giftSelection, 1)).toEqual({ ok: true });
+    expect(describeSelection(table, giftSelection)).toBe("Color: Blanca · Embalaje para regalo");
+    expect(cartItemKey(table.id, giftSelection)).not.toBe(cartItemKey(table.id, { cor: "branca" }));
+    expect(
+      computeTotals([{ unitOriginalCents: 10000, unitPriceCents: 10000, quantity: 1 }]).totalCents,
+    ).toBe(10000);
   });
   it("atualiza subtotal e descontos de acordo com as quantidades", () => {
     expect(

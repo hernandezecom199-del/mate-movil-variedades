@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Check,
   ChevronRight,
+  Gift,
   Heart,
   LockKeyhole,
   PackageCheck,
@@ -28,7 +29,13 @@ import {
   getRecommendedProducts,
   getRelatedProducts,
 } from "@/services/catalog";
-import { defaultSelection, maxQuantity, validateSelection } from "@/utils/cart";
+import {
+  defaultSelection,
+  GIFT_WRAP_OPTION_ID,
+  GIFT_WRAP_SELECTION_KEY,
+  maxQuantity,
+  validateSelection,
+} from "@/utils/cart";
 import { averageRating } from "@/utils/reviews";
 import { pageMeta } from "@/utils/seo";
 
@@ -78,6 +85,7 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
   const { isFavorite, toggle } = useFavorites();
   const [selection, setSelection] = useState(() => defaultSelection(product));
   const [quantity, setQuantity] = useState(1);
+  const [giftWrap, setGiftWrap] = useState(false);
   const [imageIndex, setImageIndex] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const rating = averageRating(product.reviews);
@@ -97,7 +105,10 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
       setError("Este producto es de demostración y todavía no está a la venta.");
       return;
     }
-    const check = addItem(product, selection, quantity);
+    const itemSelection = giftWrap
+      ? { ...selection, [GIFT_WRAP_SELECTION_KEY]: GIFT_WRAP_OPTION_ID }
+      : selection;
+    const check = addItem(product, itemSelection, quantity);
     if (!check.ok) {
       setError(check.reason);
       return;
@@ -185,6 +196,21 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
               selection={selection}
               onSelect={select}
             />
+            <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl border bg-surface/60 p-4 transition-colors hover:bg-surface">
+              <input
+                type="checkbox"
+                checked={giftWrap}
+                onChange={(event) => setGiftWrap(event.target.checked)}
+                className="mt-0.5 size-4 shrink-0 accent-primary"
+              />
+              <Gift className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+              <span className="flex flex-col gap-0.5">
+                <span className="text-sm font-semibold">Preparar para regalo</span>
+                <span className="text-xs text-muted-foreground">
+                  Envoltorio para regalo sin costo adicional.
+                </span>
+              </span>
+            </label>
             <div className="my-5 flex items-center justify-between gap-3">
               <div>
                 <p className="mb-2 text-sm text-muted-foreground">Cantidad</p>
