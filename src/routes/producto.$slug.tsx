@@ -1,14 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  BookOpen,
+  Box,
   Check,
   ChevronRight,
   Gift,
   Heart,
   LockKeyhole,
-  PackageCheck,
   ShieldCheck,
   ShoppingCart,
+  Truck,
 } from "lucide-react";
 import { useState } from "react";
 import { currentPriceCents, formatPrice } from "@/utils/price";
@@ -163,12 +165,21 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
             onIndexChange={setImageIndex}
           />
           <div className="min-w-0 rounded-2xl border bg-card p-5 sm:p-7 lg:sticky lg:top-24">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                {category?.name}
-              </p>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                {product.brand && (
+                  <span className="text-xs font-bold uppercase tracking-[0.12em]">
+                    {product.brand}
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+                  Vendido por{" "}
+                  <strong className="font-semibold text-foreground">MATE MÓVIL VARIEDADES</strong>
+                </span>
+              </div>
               {product.isExample && (
-                <span className="rounded-md border bg-surface px-2 py-1 text-[11px] font-medium text-muted-foreground">
+                <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
                   Producto de ejemplo
                 </span>
               )}
@@ -176,7 +187,11 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
             <h1 className="text-2xl font-bold leading-tight sm:text-3xl lg:text-[30px]">
               {product.name}
             </h1>
-            {product.brand && <p className="mt-2 text-xs text-muted-foreground">{product.brand}</p>}
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+              <span>{category?.name}</span>
+              <span aria-hidden>·</span>
+              <span>Código de catálogo: {product.id}</span>
+            </div>
             <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-[15px]">
               {product.shortDescription}
             </p>
@@ -195,6 +210,32 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
             {rating !== null && (
               <a href="#avaliacoes" className="mt-3 inline-flex">
                 <Rating value={rating} count={product.reviews.length} />
+              </a>
+            )}
+            {rating === null && product.externalRating && (
+              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <Rating value={product.externalRating.rating} />
+                <span className="text-xs text-muted-foreground">
+                  {product.externalRating.reviewCount.toLocaleString("es-AR")} calificaciones
+                  externas en {product.externalRating.source}
+                </span>
+                <a
+                  href={product.externalRating.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs font-medium underline underline-offset-2"
+                >
+                  Ver fuente
+                </a>
+              </div>
+            )}
+            {rating === null && !product.externalRating && (
+              <a
+                href="#avaliacoes"
+                className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground"
+              >
+                <BookOpen className="size-4" aria-hidden />
+                Reseña editorial de la tienda · todavía sin opiniones de compradores
               </a>
             )}
             <div className="my-6 border-y py-5">
@@ -273,18 +314,49 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
                 </p>
               )}
             </div>
-            <p className="my-4 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
-              <LockKeyhole className="size-3" /> Ningún cobro sin confirmación del pago
-            </p>
-            <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
-              <p className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-muted-foreground" />
-                Garantía en la pestaña de abajo
+            {product.isExample && (
+              <p className="my-4 flex items-center justify-center gap-2 rounded-lg bg-muted/60 px-3 py-2.5 text-center text-[11px] text-muted-foreground">
+                <LockKeyhole className="size-3.5 shrink-0" aria-hidden />
+                Este artículo es informativo; todavía no inicia pagos ni pedidos.
               </p>
-              <p className="flex items-center gap-2">
-                <PackageCheck className="size-4 text-muted-foreground" />
-                Información completa
-              </p>
+            )}
+            <div className="mt-4 overflow-hidden rounded-xl border bg-background">
+              <a
+                href="#product-information"
+                className="flex items-start gap-3 border-b p-3.5 transition-colors hover:bg-muted/50"
+              >
+                <Truck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                <span>
+                  <span className="block text-xs font-semibold">Entrega y costo</span>
+                  <span className="mt-0.5 block text-[11px] leading-relaxed text-muted-foreground">
+                    Cobertura, tarifa y plazo se publicarán cuando estén confirmados.
+                  </span>
+                </span>
+              </a>
+              <a
+                href="#product-information"
+                className="flex items-start gap-3 border-b p-3.5 transition-colors hover:bg-muted/50"
+              >
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                <span>
+                  <span className="block text-xs font-semibold">Garantía de esta variante</span>
+                  <span className="mt-0.5 block text-[11px] leading-relaxed text-muted-foreground">
+                    Plazo y cobertura visibles en la pestaña de garantía.
+                  </span>
+                </span>
+              </a>
+              <a
+                href="#product-information"
+                className="flex items-start gap-3 p-3.5 transition-colors hover:bg-muted/50"
+              >
+                <Box className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                <span>
+                  <span className="block text-xs font-semibold">Contenido del paquete</span>
+                  <span className="mt-0.5 block text-[11px] leading-relaxed text-muted-foreground">
+                    Accesorios confirmados y pendientes, listados en la ficha.
+                  </span>
+                </span>
+              </a>
             </div>
           </div>
         </div>
