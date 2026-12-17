@@ -53,20 +53,16 @@ export function Header() {
           </button>
           <Link
             to="/"
-            aria-label="Tienda online — inicio"
-            className="flex min-w-0 shrink-0 items-center justify-self-center font-display text-base font-extrabold tracking-tight sm:text-2xl lg:text-[28px]"
+            aria-label="Inicio"
+            className="flex min-w-0 shrink-0 items-center justify-self-center"
           >
             <img
               src={logo.url}
               alt=""
               width={72}
               height={54}
-              className="h-[54px] w-[72px] object-contain lg:mr-3 lg:h-12 lg:w-16"
+              className="h-[54px] w-[72px] object-contain lg:h-12 lg:w-16"
             />
-            <span className="hidden lg:inline">
-              {store.name}
-              <span className="text-buy">.</span>
-            </span>
           </Link>
           <form
             onSubmit={submitSearch}
