@@ -155,7 +155,10 @@ function RootComponent() {
       const {
         data: { subscription },
       } = supabase.auth.onAuthStateChange((event, session) => {
-        if (!active || (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED"))
+        if (
+          !active ||
+          (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED")
+        )
           return;
         setUser(session?.user ?? null);
         setAuthReady(true);

@@ -8,10 +8,8 @@ import {
   PackageCheck,
   ShieldCheck,
   ShoppingCart,
-  Truck,
 } from "lucide-react";
 import { useState } from "react";
-import { isValidArgentinePostalCode } from "@/services/checkout";
 import { currentPriceCents, formatPrice } from "@/utils/price";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductInfoTabs } from "@/components/product/ProductInfoTabs";
@@ -83,8 +81,6 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
   const [quantity, setQuantity] = useState(1);
   const [imageIndex, setImageIndex] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  const [cep, setCep] = useState("");
-  const [deliveryMessage, setDeliveryMessage] = useState<string | null>(null);
   const rating = averageRating(product.reviews);
   const available = validateSelection(product, selection, quantity).ok;
   const purchaseEnabled = !product.isExample && available && ready;
@@ -240,42 +236,6 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
             <p className="my-4 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
               <LockKeyhole className="size-3" /> Ningún cobro sin confirmación del pago
             </p>
-            <div className="rounded-xl border p-4">
-              <div className="flex items-center gap-2 text-sm font-semibold">
-                <Truck className="size-4" />
-                Envío a tu zona
-              </div>
-              <form
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  setDeliveryMessage(
-                    isValidArgentinePostalCode(cep)
-                      ? "Código postal válido. El costo se calculará al activar el servicio de envíos."
-                      : "Ingresá 4 dígitos o un CPA válido (por ejemplo, C1000AAA).",
-                  );
-                }}
-                className="mt-3 flex gap-2"
-              >
-                <input
-                  aria-label="Código postal de entrega"
-                  autoCapitalize="characters"
-                  maxLength={8}
-                  value={cep}
-                  onChange={(e) => setCep(e.target.value)}
-                  placeholder="1000 o C1000AAA"
-                  className="h-10 min-w-0 flex-1 rounded-lg border px-3 text-sm"
-                />
-                <button className="rounded-lg border px-4 text-xs font-semibold">Consultar</button>
-              </form>
-              {deliveryMessage && (
-                <p role="status" className="mt-2 text-xs text-muted-foreground">
-                  {deliveryMessage}
-                </p>
-              )}
-              <p className="mt-3 text-xs text-muted-foreground">
-                Plazos y costos de envío pendientes de configuración.
-              </p>
-            </div>
             <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
               <p className="flex items-center gap-2">
                 <ShieldCheck className="size-4 text-muted-foreground" />
