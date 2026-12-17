@@ -87,6 +87,7 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
   const [deliveryMessage, setDeliveryMessage] = useState<string | null>(null);
   const rating = averageRating(product.reviews);
   const available = validateSelection(product, selection, quantity).ok;
+  const purchaseEnabled = !product.isExample && available && ready;
   const favorite = isFavorite(product.id);
   function select(groupId: string, optionId: string) {
     setSelection((current) => ({ ...current, [groupId]: optionId }));
@@ -97,6 +98,10 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
     if (option?.imageIndex !== undefined) setImageIndex(option.imageIndex);
   }
   function add(buyNow: boolean) {
+    if (product.isExample) {
+      setError("Este producto es de demostración y todavía no está a la venta.");
+      return;
+    }
     const check = addItem(product, selection, quantity);
     if (!check.ok) {
       setError(check.reason);
@@ -114,11 +119,11 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
           <p className="text-lg font-bold">{formatPrice(currentPriceCents(product))}</p>
         </div>
         <button
-          disabled={!available || !ready}
+          disabled={!purchaseEnabled}
           onClick={() => add(true)}
           className="h-11 rounded-lg bg-buy px-5 text-sm font-bold text-buy-foreground disabled:opacity-50"
         >
-          {available ? "Comprar ahora" : "Agotado"}
+          {product.isExample ? "Solo de ejemplo" : available ? "Comprar ahora" : "Agotado"}
         </button>
       </div>
       <div className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6">
@@ -151,7 +156,7 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
             index={imageIndex}
             onIndexChange={setImageIndex}
           />
-          <div className="min-w-0">
+          <div className="min-w-0 rounded-2xl border bg-card p-5 sm:p-7 lg:sticky lg:top-24">
             <div className="mb-3 flex items-center justify-between gap-3">
               <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 {category?.name}
@@ -206,16 +211,20 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
             <div className="space-y-3">
               <button
                 type="button"
-                disabled={!available || !ready}
+                disabled={!purchaseEnabled}
                 onClick={() => add(true)}
                 className="flex h-13 w-full items-center justify-center gap-3 rounded-lg bg-buy text-sm font-bold tracking-wide text-buy-foreground transition-colors hover:bg-buy/90 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {available ? "COMPRAR AHORA" : "PRODUCTO AGOTADO"}
+                {product.isExample
+                  ? "PRODUCTO DE EJEMPLO"
+                  : available
+                    ? "COMPRAR AHORA"
+                    : "PRODUCTO AGOTADO"}
                 <ArrowRight className="size-4" />
               </button>
               <button
                 type="button"
-                disabled={!available || !ready}
+                disabled={!purchaseEnabled}
                 onClick={() => add(false)}
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-foreground/25 text-sm font-semibold transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
               >

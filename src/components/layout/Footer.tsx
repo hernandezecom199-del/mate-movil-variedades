@@ -9,7 +9,11 @@ export function Footer() {
     <footer className="border-t bg-surface pb-24 lg:pb-0">
       <div className="mx-auto grid max-w-7xl gap-9 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Link to="/" aria-label="Tienda online — inicio" className="inline-flex items-center font-display text-2xl font-extrabold tracking-tight">
+          <Link
+            to="/"
+            aria-label="Tienda online — inicio"
+            className="inline-flex items-center font-display text-2xl font-extrabold tracking-tight"
+          >
             <img
               src={logo.url}
               alt=""
@@ -17,7 +21,10 @@ export function Footer() {
               height={54}
               className="h-[54px] w-[72px] object-contain lg:mr-3"
             />
-            <span className="hidden lg:inline">{store.name}<span className="text-buy">.</span></span>
+            <span className="hidden lg:inline">
+              {store.name}
+              <span className="text-buy">.</span>
+            </span>
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
             Variedades para tu día a día.

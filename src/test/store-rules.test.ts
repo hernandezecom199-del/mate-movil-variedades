@@ -14,11 +14,19 @@ import { isPaymentConfigured, startPayment } from "@/services/payment";
 import { searchProducts } from "@/services/catalog";
 
 const table = {
-  id: "table-test", stock: 25, variantGroups: [{ id: "cor", name: "Color", options: [
-    { id: "branca", label: "Blanca", available: true },
-    { id: "preta", label: "Negra", available: true },
-    { id: "cinza", label: "Gris", available: false },
-  ] }],
+  id: "table-test",
+  stock: 25,
+  variantGroups: [
+    {
+      id: "cor",
+      name: "Color",
+      options: [
+        { id: "branca", label: "Blanca", available: true },
+        { id: "preta", label: "Negra", available: true },
+        { id: "cinza", label: "Gris", available: false },
+      ],
+    },
+  ],
 };
 describe("Regras de preços", () => {
   it("calcula o desconto pelos preços cadastrados", () => {
@@ -91,6 +99,11 @@ describe("Conteúdo verdadeiro", () => {
   });
   it("identifica todos os produtos iniciais como exemplos e não inventa avaliações", () => {
     expect(products.every((p) => p.isExample && p.reviews.length === 0)).toBe(true);
+  });
+  it("no permite agregar productos de ejemplo al carrito", () => {
+    const example = products.find((product) => product.isExample);
+    expect(example).toBeDefined();
+    if (example) expect(validateSelection(example, {}, 1)).toMatchObject({ ok: false });
   });
   it("busca desconsiderando acentos", () => {
     expect(searchProducts("lampara").map((p) => p.id)).toContain("2063727");

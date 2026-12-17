@@ -1,7 +1,6 @@
 import { ArrowRight, Mail } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { subscribeToNewsletter } from "@/services/newsletter";
 
 export function Newsletter() {
   const [email, setEmail] = useState("");
@@ -13,6 +12,7 @@ export function Newsletter() {
     setPending(true);
     setResult(null);
     try {
+      const { subscribeToNewsletter } = await import("@/services/newsletter");
       const response = await subscribeToNewsletter(email);
       setSuccess(response.ok);
       setResult(response.ok ? "¡Ya estás en la lista! Suscripción registrada." : response.message);

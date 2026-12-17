@@ -63,7 +63,10 @@ export function Header() {
               height={54}
               className="h-[54px] w-[72px] object-contain lg:mr-3 lg:h-12 lg:w-16"
             />
-            <span className="hidden lg:inline">{store.name}<span className="text-buy">.</span></span>
+            <span className="hidden lg:inline">
+              {store.name}
+              <span className="text-buy">.</span>
+            </span>
           </Link>
           <form
             onSubmit={submitSearch}

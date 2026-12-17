@@ -17,8 +17,8 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { CartProvider } from "@/hooks/use-cart";
 import { FavoritesProvider } from "@/hooks/use-favorites";
 import { store } from "@/data/store";
-import { AuthContext } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
+import { AuthContext } from "@/hooks/use-auth";
 import type { User } from "@supabase/supabase-js";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -103,7 +103,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -139,24 +138,40 @@ function RootComponent() {
   const [authReady, setAuthReady] = useState(false);
   useEffect(() => {
     let active = true;
-    void supabase.auth.getUser().then(({ data }) => {
-      if (active) {
-        setUser(data.user);
+    let unsubscribe: (() => void) | undefined;
+
+    try {
+      void supabase.auth
+        .getUser()
+        .then(({ data }) => {
+          if (active) {
+            setUser(data.user);
+            setAuthReady(true);
+          }
+        })
+        .catch(() => {
+          if (active) setAuthReady(true);
+        });
+      const {
+        data: { subscription },
+      } = supabase.auth.onAuthStateChange((event, session) => {
+        if (!active || (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED"))
+          return;
+        setUser(session?.user ?? null);
         setAuthReady(true);
-      }
-    });
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      setUser(session?.user ?? null);
+        void router.invalidate();
+        if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+      });
+      unsubscribe = () => subscription.unsubscribe();
+    } catch {
+      // Supabase may be unconfigured in a preview or deployment. Keep the public
+      // catalog available and let account/newsletter actions show their own errors.
       setAuthReady(true);
-      void router.invalidate();
-      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
-    });
+    }
+
     return () => {
       active = false;
-      subscription.unsubscribe();
+      unsubscribe?.();
     };
   }, [router, queryClient]);
 

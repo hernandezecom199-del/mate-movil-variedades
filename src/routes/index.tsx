@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Armchair, ArrowRight, Boxes, Lightbulb, ImageIcon, Wrench, Smartphone } from "lucide-react";
+import { Armchair, ArrowRight, Boxes, Lightbulb, Wrench, Smartphone } from "lucide-react";
+import { HomeBanner } from "@/components/home/HomeBanner";
 import { Benefits } from "@/components/home/Benefits";
 import { Newsletter } from "@/components/home/Newsletter";
 import { ProductSection } from "@/components/product/ProductSection";
@@ -8,6 +9,7 @@ import {
   getAllCategories,
   getBestSellers,
   getFeaturedProducts,
+  getProductById,
   getProductsOnSale,
 } from "@/services/catalog";
 import { pageMeta } from "@/utils/seo";
@@ -26,42 +28,18 @@ const categoryIcons = {
   lightbulb: Lightbulb,
 };
 function Index() {
+  const bannerProducts = [
+    "mesa-dobravel-180",
+    "armario-flexhome",
+    "taladro-dewalt-con-malet-n-166-piezas",
+  ].flatMap((id) => {
+    const product = getProductById(id);
+    return product ? [product] : [];
+  });
+
   return (
     <>
-      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
-        <div className="grid overflow-hidden rounded-2xl bg-surface lg:grid-cols-[1.1fr_1fr]">
-          <div className="flex flex-col items-start justify-center px-5 py-7 sm:px-10 lg:px-12 lg:py-14">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-buy">
-              {store.hero.eyebrow}
-            </p>
-            <h1 className="max-w-lg text-[28px] font-bold leading-[1.15] sm:text-4xl lg:text-[42px]">
-              {store.hero.title}
-            </h1>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {store.hero.text}
-            </p>
-            <Link
-              to="/catalogo"
-              className="mt-7 inline-flex h-12 items-center gap-4 rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Explorar productos
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
-          <div className="relative hidden min-h-48 lg:flex items-center justify-center border-t border-dashed border-foreground/10 bg-muted lg:min-h-96 lg:border-l lg:border-t-0">
-            <div className="flex flex-col items-center gap-3 text-muted-foreground/60">
-              <ImageIcon className="size-12" strokeWidth={1} />
-              <p className="text-xs">Espacio para tu imagen principal</p>
-            </div>
-            <div className="absolute bottom-5 left-5 rounded-lg border bg-background/90 px-4 py-2.5">
-              <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                Opciones para todos los días
-              </p>
-              <p className="mt-0.5 text-sm font-semibold">Hogar, herramientas, electrónica e iluminación</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeBanner products={bannerProducts} />
       <section className="mx-auto max-w-7xl px-4 pb-9 pt-3 sm:px-6">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="text-xl font-bold">Comprá por categoría</h2>

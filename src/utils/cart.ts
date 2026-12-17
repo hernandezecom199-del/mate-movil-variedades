@@ -23,10 +23,13 @@ export function maxQuantity(product: Pick<Product, "stock">): number {
  * com todas as variantes escolhidas e quantidade dentro do estoque.
  */
 export function validateSelection(
-  product: Pick<Product, "variantGroups" | "stock">,
+  product: Pick<Product, "variantGroups" | "stock"> & Partial<Pick<Product, "isExample">>,
   selection: VariantSelection,
   quantity: number,
 ): SelectionCheck {
+  if (product.isExample) {
+    return { ok: false, reason: "Este producto de demostración todavía no está a la venta." };
+  }
   if (!Number.isInteger(quantity) || quantity < 1) {
     return { ok: false, reason: "Ingresá una cantidad válida." };
   }

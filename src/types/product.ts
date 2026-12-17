@@ -32,6 +32,8 @@ export interface Review {
   title?: string;
   comment: string;
   verifiedPurchase?: boolean;
+  /** Fotos enviadas junto a esta avaliação, sempre vinculadas à própria avaliação. */
+  photos?: ProductImage[];
 }
 
 export interface Installments {

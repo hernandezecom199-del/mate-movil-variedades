@@ -1,11 +1,11 @@
 {
-  "version": 1,
-  "asset_id": "531b4d76-b113-4f66-abac-fd44612f1afd",
-  "project_id": "03ab3336-db0a-4518-99b8-fb973908b27d",
-  "url": "/__l5e/assets-v1/531b4d76-b113-4f66-abac-fd44612f1afd/sofa-catalog.jpg",
-  "r2_key": "a/v1/03ab3336-db0a-4518-99b8-fb973908b27d/531b4d76-b113-4f66-abac-fd44612f1afd/sofa-catalog.jpg",
-  "original_filename": "sofa-catalog.jpg",
-  "size": 184838,
-  "content_type": "image/jpeg",
-  "created_at": "2026-12-16T04:01:52Z"
+    "version":  1,
+    "asset_id":  "531b4d76-b113-4f66-abac-fd44612f1afd",
+    "project_id":  "03ab3336-db0a-4518-99b8-fb973908b27d",
+    "url":  "/images/recovered/sofa-catalog.jpg",
+    "r2_key":  "a/v1/03ab3336-db0a-4518-99b8-fb973908b27d/531b4d76-b113-4f66-abac-fd44612f1afd/sofa-catalog.jpg",
+    "original_filename":  "sofa-catalog.jpg",
+    "size":  184838,
+    "content_type":  "image/jpeg",
+    "created_at":  "2026-12-16T04:01:52Z"
 }
