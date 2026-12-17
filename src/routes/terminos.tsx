@@ -22,7 +22,7 @@ function TermsPage() {
         },
         {
           title: "Uso del sitio y catálogo",
-          text: "Los productos señalados como ejemplos son demostrativos. Sus precios, stock y especificaciones no constituyen una oferta de venta activa. El catálogo definitivo debe contener información real.",
+          text: "Los productos con información comercial pendiente no constituyen una oferta de venta activa. Precios, disponibilidad y condiciones deben confirmarse antes de habilitar la compra.",
         },
         {
           title: "Precios y moneda",

@@ -13,6 +13,7 @@ import {
   Truck,
 } from "lucide-react";
 import { useState } from "react";
+import logo from "@/assets/store-logo-hq.png.asset.json";
 import { currentPriceCents, formatPrice } from "@/utils/price";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductInfoTabs } from "@/components/product/ProductInfoTabs";
@@ -123,7 +124,7 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
     <>
       <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t bg-background p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <div>
-          <p className="text-[10px] text-muted-foreground">Precio de ejemplo · ARS</p>
+          <p className="text-[10px] text-muted-foreground">Precio informativo · ARS</p>
           <p className="text-lg font-bold">{formatPrice(currentPriceCents(product))}</p>
         </div>
         <button
@@ -131,7 +132,7 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
           onClick={() => add(true)}
           className="h-11 rounded-lg bg-buy px-5 text-sm font-bold text-buy-foreground disabled:opacity-50"
         >
-          {product.isExample ? "Solo de ejemplo" : available ? "Comprar ahora" : "Agotado"}
+          {product.isExample ? "Próximamente" : available ? "Comprar ahora" : "Agotado"}
         </button>
       </div>
       <div className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6">
@@ -172,15 +173,18 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
                     {product.brand}
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-                  Vendido por{" "}
-                  <strong className="font-semibold text-foreground">MATE MÓVIL VARIEDADES</strong>
+                <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+                  <img
+                    src={logo.url}
+                    alt="Logo de la tienda"
+                    className="h-8 w-auto object-contain"
+                  />
+                  <span>Atención de la tienda</span>
                 </span>
               </div>
               {product.isExample && (
-                <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
-                  Producto de ejemplo
+                <span className="rounded-full border bg-muted px-3 py-1 text-[11px] font-semibold text-muted-foreground">
+                  Próximamente
                 </span>
               )}
             </div>
@@ -243,8 +247,8 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
             </div>
             {product.isExample && (
               <p className="mb-5 text-xs leading-relaxed text-muted-foreground">
-                Precio, stock, cuotas e información de demostración. Este producto no está a la
-                venta.
+                Estamos confirmando precio y disponibilidad. La compra se habilitará cuando esos
+                datos estén listos.
               </p>
             )}
             <VariantSelector
@@ -293,7 +297,7 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
                 className="flex h-13 w-full items-center justify-center gap-3 rounded-lg bg-buy text-sm font-bold tracking-wide text-buy-foreground transition-colors hover:bg-buy/90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {product.isExample
-                  ? "PRODUCTO DE EJEMPLO"
+                  ? "PRÓXIMAMENTE"
                   : available
                     ? "COMPRAR AHORA"
                     : "PRODUCTO AGOTADO"}
@@ -317,7 +321,7 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
             {product.isExample && (
               <p className="my-4 flex items-center justify-center gap-2 rounded-lg bg-muted/60 px-3 py-2.5 text-center text-[11px] text-muted-foreground">
                 <LockKeyhole className="size-3.5 shrink-0" aria-hidden />
-                Este artículo es informativo; todavía no inicia pagos ni pedidos.
+                La compra todavía no está habilitada para este producto.
               </p>
             )}
             <div className="mt-4 overflow-hidden rounded-xl border bg-background">

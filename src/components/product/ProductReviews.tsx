@@ -1,4 +1,12 @@
-import { BadgeCheck, ChevronLeft, ChevronRight, Image as ImageIcon, Star } from "lucide-react";
+import {
+  BadgeCheck,
+  BookOpenText,
+  ChevronLeft,
+  ChevronRight,
+  Image as ImageIcon,
+  Sparkles,
+  Star,
+} from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -49,6 +57,24 @@ function ReviewStars({ value, large = false }: { value: number; large?: boolean 
   );
 }
 
+function EditorialPoints({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div>
+      <h5 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        {title}
+      </h5>
+      <ul className="mt-2 grid gap-1.5">
+        {items.map((item) => (
+          <li key={item} className="flex gap-2 leading-relaxed">
+            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary/70" aria-hidden />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Exibe somente conteúdo cadastrado; as fotos permanecem ligadas à avaliação de origem. */
 export function ProductReviews({
   reviews,
@@ -57,7 +83,7 @@ export function ProductReviews({
 }: {
   reviews: Review[];
   externalRating?: ExternalRating;
-  product: Pick<Product, "shortDescription" | "benefits" | "specifications" | "usage">;
+  product: Pick<Product, "images" | "editorialReviews">;
 }) {
   const average = averageRating(reviews);
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
@@ -74,6 +100,10 @@ export function ProductReviews({
           .map((image) => ({ reviewId: review.id, author: review.author, image })),
       ),
     [visibleReviews],
+  );
+  const productImages = useMemo(
+    () => product.images.filter((image) => image.src).slice(0, 6),
+    [product.images],
   );
   const distribution = [5, 4, 3, 2, 1].map((rating) => ({
     rating,
@@ -146,7 +176,7 @@ export function ProductReviews({
             </div>
           )}
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-            Calificación externa; no corresponde a compradores de MATE MÓVIL VARIEDADES.{" "}
+            Calificación externa; no corresponde a compradores de esta tienda.{" "}
             <a
               href={externalRating.sourceUrl}
               target="_blank"
@@ -159,58 +189,87 @@ export function ProductReviews({
         </div>
       )}
 
-      {average === null ? (
-        <article className="mt-6 rounded-2xl border bg-card p-5 sm:p-7">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                Reseña editorial de Mate Móvil
-              </p>
-              <h3 className="mt-2 text-xl font-bold">Evaluación del producto</h3>
-            </div>
-            <span className="rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium text-muted-foreground">
-              Contenido de la tienda · no es una opinión de comprador
-            </span>
+      <section aria-labelledby="analisis-editorial-titulo" className="mt-7">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+              <Sparkles className="size-3.5" aria-hidden />
+              Mirada de la tienda
+            </p>
+            <h3 id="analisis-editorial-titulo" className="mt-2 text-xl font-bold sm:text-2xl">
+              Análisis editorial del producto
+            </h3>
           </div>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-foreground/85">
-            {product.shortDescription}
-          </p>
-          {product.benefits.length > 0 && (
-            <div className="mt-5">
-              <h4 className="font-semibold">Puntos destacados</h4>
-              <ul className="mt-2 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
-                {product.benefits.map((benefit) => (
-                  <li key={benefit}>• {benefit}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {product.usage.length > 0 && (
-            <div className="mt-5">
-              <h4 className="font-semibold">Aplicaciones</h4>
-              <ul className="mt-2 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
-                {product.usage.map((use) => (
-                  <li key={use}>• {use}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {product.specifications.length > 0 && (
-            <dl className="mt-5 grid gap-x-6 gap-y-3 border-t pt-4 text-sm sm:grid-cols-2">
-              {product.specifications.map(({ label, value }) => (
-                <div key={label} className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd className="text-right font-medium">{value}</dd>
-                </div>
+          <span className="rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium text-muted-foreground">
+            Contenido original · no son opiniones de compradores
+          </span>
+        </div>
+        <p className="mb-6 max-w-3xl text-sm leading-6 text-muted-foreground">
+          Características, usos y puntos a considerar, organizados a partir de la información
+          publicada para este modelo.
+        </p>
+
+        {productImages.length > 0 ? (
+          <div className="mb-6">
+            <h4 className="mb-3 text-sm font-semibold">Galería del producto</h4>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {productImages.map((image, index) => (
+                <li key={`${image.src}-${index}`}>
+                  <figure className="overflow-hidden rounded-xl border bg-surface">
+                    <div className="aspect-square">
+                      <img
+                        src={image.src}
+                        alt={image.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-contain p-2"
+                      />
+                    </div>
+                    <figcaption className="truncate border-t px-2.5 py-2 text-[11px] text-muted-foreground">
+                      {image.alt}
+                    </figcaption>
+                  </figure>
+                </li>
               ))}
-            </dl>
-          )}
-          <p className="mt-5 border-t pt-4 text-xs leading-relaxed text-muted-foreground">
-            Esta reseña editorial se basa únicamente en la información publicada en la ficha. No
-            contiene experiencias, compras ni calificaciones inventadas. Las opiniones de
-            compradores aparecerán aquí cuando la tienda las reciba.
+            </ul>
+          </div>
+        ) : (
+          <p className="mb-6 rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
+            La ficha todavía no tiene fotografías de producto disponibles.
           </p>
-        </article>
+        )}
+
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {(product.editorialReviews ?? []).map((editorial) => (
+            <article
+              key={editorial.id}
+              className="flex h-full flex-col rounded-2xl border bg-card p-5 shadow-sm sm:p-6"
+            >
+              <div className="flex items-center gap-2 text-xs font-semibold text-primary">
+                <BookOpenText className="size-4" aria-hidden />
+                Análisis editorial de la tienda
+              </div>
+              <h4 className="mt-3 text-lg font-bold leading-snug">{editorial.title}</h4>
+              <p className="mt-3 text-sm leading-6 text-foreground/85">{editorial.text}</p>
+              <div className="mt-5 grid gap-4 border-t pt-4 text-sm">
+                <EditorialPoints title="Puntos positivos" items={editorial.positives} />
+                <EditorialPoints
+                  title="Características relevantes"
+                  items={editorial.characteristics}
+                />
+                <EditorialPoints title="Aplicaciones" items={editorial.applications} />
+                <EditorialPoints title="A tener en cuenta" items={editorial.observations} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {average === null ? (
+        <p className="mt-6 rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
+          Todavía no hay opiniones de compradores para este producto. El análisis editorial de
+          arriba es contenido de la tienda y no se mezcla con calificaciones reales.
+        </p>
       ) : (
         <>
           <div className="mt-6 grid gap-6 rounded-2xl border bg-card p-5 sm:grid-cols-[minmax(190px,0.8fr)_1.2fr] sm:p-7">

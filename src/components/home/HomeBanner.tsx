@@ -42,9 +42,7 @@ export function HomeBanner({ products }: { products: Product[] }) {
               Descubrí esta opción del catálogo y conocé todos sus detalles.
             </p>
             {product.isExample && (
-              <p className="mt-3 text-xs text-muted-foreground">
-                Producto de ejemplo · información pendiente de confirmación
-              </p>
+              <p className="mt-3 text-xs text-muted-foreground">Disponibilidad en confirmación</p>
             )}
             <Link
               to="/producto/$slug"

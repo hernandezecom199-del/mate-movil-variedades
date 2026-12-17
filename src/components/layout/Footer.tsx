@@ -11,7 +11,7 @@ export function Footer() {
         <div>
           <Link
             to="/"
-            aria-label="Tienda online — inicio"
+            aria-label="Inicio"
             className="inline-flex items-center font-display text-2xl font-extrabold tracking-tight"
           >
             <img
@@ -21,10 +21,6 @@ export function Footer() {
               height={54}
               className="h-[54px] w-[72px] object-contain lg:mr-3"
             />
-            <span className="hidden lg:inline">
-              {store.name}
-              <span className="text-buy">.</span>
-            </span>
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
             Variedades para tu día a día.

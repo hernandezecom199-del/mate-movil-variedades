@@ -44,6 +44,17 @@ export interface ReviewSource {
   url?: string;
 }
 
+/** Análisis original de la tienda; no corresponde a una experiencia de compra. */
+export interface EditorialProductAnalysis {
+  id: string;
+  title: string;
+  text: string;
+  positives: string[];
+  characteristics: string[];
+  applications: string[];
+  observations: string[];
+}
+
 /** Nota publicada por una fuente externa, nunca mezclada con opiniones de la tienda. */
 export interface ExternalRating {
   rating: number;
@@ -104,6 +115,8 @@ export interface Product {
   warranty: string[];
   /** Somente avaliações reais. Vazio = a loja não mostra estrelas. */
   reviews: Review[];
+  /** Contenido editorial propio, separado de las reseñas de clientes. */
+  editorialReviews?: EditorialProductAnalysis[];
   externalRating?: ExternalRating;
   faq: FaqItem[];
   relatedIds: string[];

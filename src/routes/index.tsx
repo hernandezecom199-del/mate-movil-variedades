@@ -1,14 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Armchair,
-  ArrowRight,
-  Bath,
-  Boxes,
-  Lightbulb,
-  Smartphone,
-  Trees,
-  Wrench,
-} from "lucide-react";
+import logo from "@/assets/store-logo-hq.png.asset.json";
+import { Armchair, ArrowRight, Bath, Lightbulb, Smartphone, Trees, Wrench } from "lucide-react";
 import { HomeBanner } from "@/components/home/HomeBanner";
 import { ChristmasAnnouncement } from "@/components/home/ChristmasAnnouncement";
 import { Benefits } from "@/components/home/Benefits";
@@ -115,8 +107,12 @@ function Index() {
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 rounded-2xl border p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
-            <span className="flex size-11 items-center justify-center rounded-xl bg-surface">
-              <Boxes className="size-6" strokeWidth={1.4} />
+            <span className="flex size-14 items-center justify-center rounded-xl bg-background p-2">
+              <img
+                src={logo.url}
+                alt="Logo de la tienda"
+                className="max-h-full max-w-full object-contain"
+              />
             </span>
             <h2 className="mt-4 text-2xl font-bold">
               Una tienda pensada

@@ -1,4 +1,5 @@
 import type { FaqItem, Product, ProductSource, Specification } from "@/types/product";
+import { editorialReviewsByProduct } from "@/data/editorial-reviews";
 
 type ProductDetails = {
   specifications?: Specification[];
@@ -550,6 +551,7 @@ export function enrichProductContent(product: Product): Product {
     shipping: shippingDetails,
     warranty: warrantyDetails,
     faq: product.faq.length ? product.faq : buildFaq(product, boxContents, specifications),
+    editorialReviews: editorialReviewsByProduct[product.id] ?? [],
     ...(informationSources.length > 0 ? { informationSources } : {}),
   };
 }

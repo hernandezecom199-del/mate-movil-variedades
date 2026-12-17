@@ -15,7 +15,25 @@ describe("product page content", () => {
       expect(product.shipping.length, product.id).toBeGreaterThanOrEqual(3);
       expect(product.warranty.length, product.id).toBeGreaterThanOrEqual(3);
       expect(product.faq.length, product.id).toBeGreaterThanOrEqual(4);
+      expect(product.editorialReviews, product.id).toHaveLength(3);
+
+      const blocks = product.editorialReviews ?? [];
+      expect(new Set(blocks.map((block) => block.text.trim())).size, product.id).toBe(3);
+      for (const block of blocks) {
+        expect(block.title.length, `${product.id}:${block.id}`).toBeGreaterThan(8);
+        expect(block.text.length, `${product.id}:${block.id}`).toBeGreaterThan(60);
+        expect(block.positives.length, `${product.id}:${block.id}`).toBeGreaterThan(0);
+        expect(block.characteristics.length, `${product.id}:${block.id}`).toBeGreaterThan(0);
+        expect(block.applications.length, `${product.id}:${block.id}`).toBeGreaterThan(0);
+        expect(block.observations.length, `${product.id}:${block.id}`).toBeGreaterThan(0);
+        expect(block).not.toHaveProperty("rating");
+      }
     }
+
+    const allEditorialText = catalog.flatMap((product) =>
+      (product.editorialReviews ?? []).map((block) => block.text.trim()),
+    );
+    expect(new Set(allEditorialText).size).toBe(allEditorialText.length);
   });
 
   it("does not change prices, stock, variants, or purchase-example status", () => {
