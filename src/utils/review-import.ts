@@ -125,28 +125,28 @@ function createRecord(
 ): { record?: ImportedReview; issue?: ReviewImportIssue } {
   try {
     const product = resolveProduct(
-      values.product_id || values.product_handle || values.product_url || "",
+      values["product_id"] || values["product_handle"] || values["product_url"] || "",
       products,
     );
     if (!product)
       throw new Error("Producto no reconocido: usa su ID, slug o URL /producto/{slug}.");
-    const rating = Number(values.rating);
+    const rating = Number(values["rating"]);
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
       throw new Error("La nota debe ser un número entero entre 1 y 5.");
     }
-    const comment = (values.review_body ?? "").trim();
-    const author = (values.reviewer_name ?? "").trim();
+    const comment = (values["review_body"] ?? "").trim();
+    const author = (values["reviewer_name"] ?? "").trim();
     if (!comment || comment.length > 800)
       throw new Error("El comentario es obligatorio y admite hasta 800 caracteres.");
     if (!author || author.length > 50)
       throw new Error("El nombre del autor es obligatorio y admite hasta 50 caracteres.");
-    const date = (values.review_date ?? "").trim();
+    const date = (values["review_date"] ?? "").trim();
     if (!isValidIsoDate(date) || date > new Date().toISOString().slice(0, 10)) {
       throw new Error("La fecha debe ser válida, usar AAAA-MM-DD y no estar en el futuro.");
     }
-    const sourceName = (values.review_origin ?? "").trim();
+    const sourceName = (values["review_origin"] ?? "").trim();
     if (!sourceName) throw new Error("Indica el origen real de la opinión.");
-    const sourceUrl = (values.review_origin_url ?? "").trim();
+    const sourceUrl = (values["review_origin_url"] ?? "").trim();
     if (sourceUrl) {
       try {
         if (new URL(sourceUrl).protocol !== "https:") throw new Error();
@@ -155,10 +155,10 @@ function createRecord(
       }
     }
     const claimedVerified = ["1", "true", "yes", "si", "sí"].includes(
-      (values.verified_purchase ?? "").trim().toLowerCase(),
+      (values["verified_purchase"] ?? "").trim().toLowerCase(),
     );
-    const verificationNote = (values.verification_note ?? "").trim();
-    const photos = parsePhotos(values.picture_urls ?? "");
+    const verificationNote = (values["verification_note"] ?? "").trim();
+    const photos = parsePhotos(values["picture_urls"] ?? "");
     const sourceKind: ReviewSource["kind"] = /mercado|amazon|walmart|shop|aliexpress|ebay/i.test(
       sourceName,
     )
@@ -170,9 +170,9 @@ function createRecord(
       throw new Error("Las opiniones externas necesitan el enlace de la fuente original.");
     }
     const permissionGranted = ["granted", "yes", "true", "sí", "si"].includes(
-      (values.reuse_permission ?? "").trim().toLowerCase(),
+      (values["reuse_permission"] ?? "").trim().toLowerCase(),
     );
-    const permissionNote = (values.permission_note ?? "").trim();
+    const permissionNote = (values["permission_note"] ?? "").trim();
     if (sourceKind === "marketplace" && (!permissionGranted || !permissionNote)) {
       throw new Error("Las opiniones externas requieren permiso de reutilización documentado.");
     }
@@ -182,7 +182,7 @@ function createRecord(
       author,
       rating,
       date,
-      ...(values.review_title?.trim() ? { title: values.review_title.trim() } : {}),
+      ...(values["review_title"]?.trim() ? { title: values["review_title"].trim() } : {}),
       comment,
       source: {
         kind: sourceKind,
@@ -216,7 +216,7 @@ export function parseReviewCsv(text: string, products: Product[]): ReviewImportR
   if (rows.length < 2)
     return { records: [], issues: [{ row: 1, message: "CSV sin filas de opiniones." }] };
 
-  const headers = rows[0].map((header) => header.trim().toLowerCase());
+  const headers = (rows[0] ?? []).map((header) => header.trim().toLowerCase());
   const unknown = headers.filter(
     (header) => header && !csvHeaders.includes(header) && !["product_url"].includes(header),
   );
@@ -259,23 +259,25 @@ export function parseReviewJson(text: string, products: Product[]): ReviewImport
       }
       const raw = entry as Record<string, unknown>;
       const source =
-        raw.source && typeof raw.source === "object" ? (raw.source as Record<string, unknown>) : {};
+        raw["source"] && typeof raw["source"] === "object"
+          ? (raw["source"] as Record<string, unknown>)
+          : {};
       const values: Record<string, string> = {
-        product_id: String(raw.productId ?? raw.product_id ?? ""),
-        rating: String(raw.rating ?? ""),
-        review_body: String(raw.comment ?? raw.review_body ?? ""),
-        reviewer_name: String(raw.author ?? raw.reviewer_name ?? ""),
-        review_date: String(raw.date ?? raw.review_date ?? ""),
-        review_title: String(raw.title ?? raw.review_title ?? ""),
-        review_origin: String(source.name ?? raw.review_origin ?? ""),
-        review_origin_url: String(source.url ?? raw.review_origin_url ?? ""),
-        verified_purchase: String(raw.verifiedPurchase ?? raw.verified_purchase ?? ""),
-        verification_note: String(raw.verificationNote ?? raw.verification_note ?? ""),
-        reuse_permission: String(raw.reusePermission ?? raw.reuse_permission ?? ""),
-        permission_note: String(raw.permissionNote ?? raw.permission_note ?? ""),
+        product_id: String(raw["productId"] ?? raw["product_id"] ?? ""),
+        rating: String(raw["rating"] ?? ""),
+        review_body: String(raw["comment"] ?? raw["review_body"] ?? ""),
+        reviewer_name: String(raw["author"] ?? raw["reviewer_name"] ?? ""),
+        review_date: String(raw["date"] ?? raw["review_date"] ?? ""),
+        review_title: String(raw["title"] ?? raw["review_title"] ?? ""),
+        review_origin: String(source["name"] ?? raw["review_origin"] ?? ""),
+        review_origin_url: String(source["url"] ?? raw["review_origin_url"] ?? ""),
+        verified_purchase: String(raw["verifiedPurchase"] ?? raw["verified_purchase"] ?? ""),
+        verification_note: String(raw["verificationNote"] ?? raw["verification_note"] ?? ""),
+        reuse_permission: String(raw["reusePermission"] ?? raw["reuse_permission"] ?? ""),
+        permission_note: String(raw["permissionNote"] ?? raw["permission_note"] ?? ""),
       };
-      if (Array.isArray(raw.photos) && raw.photos.length > 0) {
-        values.picture_urls = raw.photos
+      if (Array.isArray(raw["photos"]) && raw["photos"].length > 0) {
+        values["picture_urls"] = raw["photos"]
           .map((photo) =>
             photo && typeof photo === "object" ? (photo as { src?: unknown }).src : "",
           )

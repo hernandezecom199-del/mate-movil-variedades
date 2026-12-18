@@ -400,7 +400,7 @@ function ProductPage({ product }: { product: NonNullable<ReturnType<typeof getPr
         <div className="mt-12">
           <ProductReviews
             reviews={product.reviews}
-            externalRating={product.externalRating}
+            {...(product.externalRating ? { externalRating: product.externalRating } : {})}
             product={product}
           />
         </div>
