@@ -4,6 +4,8 @@ export interface ProductImage {
   /** Caminho ou URL da foto. Sem `src`, a loja mostra um espaço reservado elegante. */
   src?: string;
   alt: string;
+  /** Imagen de un modelo similar, no una fotografía del producto exacto. */
+  illustrative?: boolean;
 }
 
 export interface VariantOption {
