@@ -1,4 +1,7 @@
 # Trabalho atual
+- [ ] Revisar e apresentar avaliações da referência com origem identificada.
+- [ ] Ocultar produtos esgotados das listas sem inventar estoque.
+- [ ] Preencher fotos ausentes com imagens semelhantes identificadas como ilustrativas, preservando todas as fotos existentes.
 - [ ] Ajustar logo de alta resolução e posicionamento, sem nome no cabeçalho mobile.
 - [ ] Aplicar azul, vermelho e amarelo apenas em detalhes da loja.
 - [ ] Substituir catálogo demonstrativo pelo catálogo e fotos da referência.

@@ -1,6 +1,6 @@
 # Importación de opiniones
 
-Las opiniones aceptadas se guardan en `src/data/imported-reviews.json` y se agrupan por el ID real del producto en el catálogo. El archivo comienza vacío; no se cargaron datos de demostración.
+Las opiniones aceptadas se guardan en `src/data/imported-reviews.json` y se agrupan por el ID real del producto en el catálogo. Se republicaron 49 comentarios de los 12 productos no agotados desde el catálogo público de ar-blackfriday.shop, con autorización confirmada por el dueño el 18/12/2026. Se preservan texto, autor, nota y fecha originales, con enlace a la fuente. No se trasladan sellos de compra verificada ni los conteos globales anunciados por la referencia; la nota y cantidad mostradas se calculan únicamente sobre los comentarios importados.
 
 ## CSV compatible
 

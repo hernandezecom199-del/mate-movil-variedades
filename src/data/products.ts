@@ -1,3 +1,10 @@
+import illustration6 from "@/assets/illustration-koblenz.webp.asset.json";
+import illustration5 from "@/assets/illustration-dewalt-dcd.webp.asset.json";
+import illustration4 from "@/assets/illustration-mertec.webp.asset.json";
+import illustration3 from "@/assets/illustration-herolaser.webp.asset.json";
+import illustration2 from "@/assets/illustration-jbl-partybox-110.webp.asset.json";
+import illustration1 from "@/assets/illustration-taladro-makita-con-malet-n-166-piezas.webp.asset.json";
+import illustration0 from "@/assets/illustration-total166.webp.asset.json";
 import type { Product } from "@/types/product";
 import photo0 from "@/assets/taladro-dewalt-con-malet-n-166-piezas.jpg.asset.json";
 import photo3 from "@/assets/armario-flexhome.webp.asset.json";
@@ -80,7 +87,9 @@ export const products: Product[] = [
     "promoPriceCents": 2990000,
     "images": [
       {
-        "alt": "Set Total 166 Piezas 20V Brushless"
+        "src": illustration0.url,
+        "alt": "Imagen ilustrativa de Set Taladro Percutor 20V 66Nm Brushless + Herramientas Manuales — 166 Piezas con Maletín",
+        "illustrative": true
       }
     ],
     "extraImages": [],
@@ -151,7 +160,9 @@ export const products: Product[] = [
     "promoPriceCents": 2999000,
     "images": [
       {
-        "alt": "Taladro Makita con Maletín — 166 Piezas"
+        "src": illustration1.url,
+        "alt": "Imagen ilustrativa de Taladro Makita + Maletín con 166 Piezas — Set con Herramientas 20V Brushless",
+        "illustrative": true
       }
     ],
     "extraImages": [],
@@ -293,7 +304,9 @@ export const products: Product[] = [
     "promoPriceCents": 2799000,
     "images": [
       {
-        "alt": "JBL PartyBox 110"
+        "src": illustration2.url,
+        "alt": "Imagen ilustrativa de JBL PartyBox 110 — Parlante Bluetooth Portátil con Luces LED Sincronizadas, 160 W RMS, Batería de 12 Horas, IPX4, Entrada de Guitarra y Micrófono",
+        "illustrative": true
       }
     ],
     "extraImages": [],
@@ -455,7 +468,9 @@ export const products: Product[] = [
     "promoPriceCents": 3999000,
     "images": [
       {
-        "alt": "Pistola de Soldadura HEROLASER"
+        "src": illustration3.url,
+        "alt": "Imagen ilustrativa de Kit de Pistola de Soldadura Automática HEROLASER — Calentamiento Cerámico, Punta de Precisión y Accesorios",
+        "illustrative": true
       }
     ],
     "extraImages": [],
@@ -498,7 +513,9 @@ export const products: Product[] = [
     "promoPriceCents": 2499000,
     "images": [
       {
-        "alt": "Kit Mertec 113 Piezas"
+        "src": illustration4.url,
+        "alt": "Imagen ilustrativa de Juego de Herramientas Manuales Mertec 113 Piezas — Acero Cromo Vanadio con Estuche",
+        "illustrative": true
       }
     ],
     "extraImages": [],
@@ -545,7 +562,9 @@ export const products: Product[] = [
     "promoPriceCents": 3999000,
     "images": [
       {
-        "alt": "Taladro DeWalt 20V DCD771C2"
+        "src": illustration5.url,
+        "alt": "Imagen ilustrativa de Taladro atornillador DeWalt 20V DCD771C2 ? 2 bater?as, cargador y bolso",
+        "illustrative": true
       }
     ],
     "extraImages": [],
@@ -625,7 +644,9 @@ export const products: Product[] = [
     "promoPriceCents": 6499000,
     "images": [
       {
-        "alt": "Hidrolavadora Koblenz 1650 PSI"
+        "src": illustration6.url,
+        "alt": "Imagen ilustrativa de Hidrolavadora Vertical Koblenz 1650 PSI HL-270 V — Motor 1400W con Sistema Total Stop",
+        "illustrative": true
       }
     ],
     "extraImages": [],
